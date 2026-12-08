@@ -21,8 +21,8 @@
             brass: '#C5A059',     // 霧金／黃銅工藝色
             sage: '#6F9987',      // 鼠尾草永續綠
             charcoal: '#1E293B',  // 深岩灰字
-            paper: '#F8FAFC',     // 清透紙白
-            paperAlt: '#FFFFFF',  // 純白卡片
+            paper: '#E9EEF4',     // 晨霧淺灰藍
+            paperAlt: '#F3F6FA',  // 柔霧白灰卡片
           },
           fontFamily: {
             sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
@@ -37,14 +37,14 @@
   <style>
     html {
       scroll-behavior: smooth;
-      background-color: #F8FAFC;
+      background-color: #E9EEF4;
       color: #1E293B;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: 'Noto Sans TC', 'Inter', sans-serif;
-      background-color: #F8FAFC;
+      background-color: #E9EEF4;
       color: #1E293B;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -162,7 +162,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(248, 250, 252, 0.98);
+      background: rgba(233, 238, 244, 0.98);
       backdrop-filter: blur(14px);
       opacity: 0;
       pointer-events: none;
@@ -250,7 +250,7 @@
 <body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
 
   <!-- 主導覽列 -->
-  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 pt-[env(safe-area-inset-top)]">
+  <header class="sticky top-0 z-40 w-full bg-[#F3F6FA]/95 backdrop-blur-md border-b border-slate-200 pt-[env(safe-area-inset-top)]">
     <div class="w-full px-4 sm:px-8 lg:px-14 xl:px-20 h-[72px] lg:h-20 flex items-center justify-between gap-2 sm:gap-3">
 
       <!-- 企業識別標誌 -->
@@ -306,7 +306,7 @@
         <button
           id="openMegaMenuBtn"
           onclick="openMegaMenu()"
-          class="inline-flex items-center justify-center gap-2 sm:gap-3 min-h-[44px] px-3 sm:px-4 py-2 border border-slate-300 bg-slate-100/80 hover:border-brass hover:text-brass text-navy text-xs font-mono tracking-[0.2em] transition-colors"
+          class="inline-flex items-center justify-center gap-2 sm:gap-3 min-h-[44px] px-3 sm:px-4 py-2 border border-slate-300 bg-[#DFE6EF]/80 hover:border-brass hover:text-brass text-navy text-xs font-mono tracking-[0.2em] transition-colors"
           aria-label="開啟網站全覽選單"
         >
           <span class="hidden xs:inline sm:inline">MENU</span>
@@ -450,7 +450,7 @@
     id="backToTopBtn"
     onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
     aria-label="返回頁面頂端"
-    class="xl:hidden fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-white/95 border border-brass/50 text-brass shadow-xl backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
+    class="xl:hidden fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-[#F3F6FA]/95 border border-brass/50 text-brass shadow-xl backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
@@ -461,7 +461,7 @@
   <main id="app-content" class="flex-grow"></main>
 
   <!-- 企業頁尾 -->
-  <footer class="w-full bg-[#F1F5F9] text-slate-700 mt-16 sm:mt-24 border-t-4 border-brass">
+  <footer class="w-full bg-[#DFE6EF] text-slate-700 mt-16 sm:mt-24 border-t-4 border-brass">
     <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14 border-b border-slate-200 items-start">
 
@@ -522,10 +522,10 @@
 
   <!-- 工程案例詳情 Modal -->
   <div id="project-modal" onclick="if(event.target === this) closeModal('project-modal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
-    <div class="bg-white border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-3xl w-full max-h-[92svh] sm:max-h-[90vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
-      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-8 pt-4 pb-3 flex items-center justify-between border-b border-slate-200">
+    <div class="bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-3xl w-full max-h-[92svh] sm:max-h-[90vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
+      <div class="sticky top-0 z-10 bg-[#F3F6FA]/95 backdrop-blur px-5 sm:px-8 pt-4 pb-3 flex items-center justify-between border-b border-slate-200">
         <div class="text-xs font-medium tracking-widest text-brass" id="modal-project-code">潛盾洞道</div>
-        <button onclick="closeModal('project-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-slate-100 text-slate-700 transition-colors" aria-label="關閉視窗">
+        <button onclick="closeModal('project-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-[#DFE6EF] text-slate-700 transition-colors" aria-label="關閉視窗">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -535,10 +535,10 @@
 
   <!-- 最新消息閱讀 Modal -->
   <div id="news-modal" onclick="if(event.target === this) closeModal('news-modal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
-    <div class="bg-white border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-2xl w-full max-h-[90svh] sm:max-h-[88vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center justify-between">
+    <div class="bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-2xl w-full max-h-[90svh] sm:max-h-[88vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
+      <div class="sticky top-0 bg-[#F3F6FA]/95 backdrop-blur border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center justify-between">
         <div class="text-xs font-mono tracking-widest text-brass" id="modal-news-date">2026.10</div>
-        <button onclick="closeModal('news-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-slate-100 text-slate-700" aria-label="關閉視窗">
+        <button onclick="closeModal('news-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-[#DFE6EF] text-slate-700" aria-label="關閉視窗">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -548,7 +548,7 @@
 
   <!-- 友善訊息提示 Toast -->
   <div id="toast-box" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 z-50 hidden transform transition-all duration-300">
-    <div class="bg-white text-slate-800 border border-slate-200 border-l-4 border-l-brass px-5 py-4 rounded shadow-2xl sm:max-w-sm flex items-start gap-3">
+    <div class="bg-[#F3F6FA] text-slate-800 border border-slate-200 border-l-4 border-l-brass px-5 py-4 rounded shadow-2xl sm:max-w-sm flex items-start gap-3">
       <span class="text-brass mt-0.5">✓</span>
       <div class="text-sm leading-relaxed" id="toast-message">訊息已送出</div>
     </div>
@@ -1227,11 +1227,11 @@
               </video>
               <div
                 class="absolute inset-0"
-                style="background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(248, 250, 252, 0.78) 55%, rgba(248, 250, 252, 0.92) 100%);"
+                style="background: linear-gradient(180deg, rgba(233, 238, 244, 0.86) 0%, rgba(233, 238, 244, 0.78) 55%, rgba(233, 238, 244, 0.92) 100%);"
               ></div>
               <div
                 class="hidden lg:block absolute inset-0"
-                style="background: linear-gradient(90deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.68) 52%, rgba(248, 250, 252, 0.35) 100%);"
+                style="background: linear-gradient(90deg, rgba(233, 238, 244, 0.92) 0%, rgba(233, 238, 244, 0.68) 52%, rgba(233, 238, 244, 0.35) 100%);"
               ></div>
             </div>
 
@@ -1244,7 +1244,7 @@
 
                 <h1
                   class="font-serif font-bold text-navy leading-[1.28] sm:leading-[1.24] tracking-[0.04em]"
-                  style="font-size: clamp(1.85rem, 5vw, 4.85rem); text-shadow: 0 2px 16px rgba(255, 255, 255, 0.75);"
+                  style="font-size: clamp(1.85rem, 5vw, 4.85rem); text-shadow: 0 2px 16px rgba(233, 238, 244, 0.85);"
                 >
                   深耕地下工程四十年<br />
                   支撐城市基礎建設的力量
@@ -1257,13 +1257,13 @@
                 <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-3">
                   <button
                     onclick="document.getElementById('uvp-metrics-section').scrollIntoView({behavior:'smooth'})"
-                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-white/80 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
+                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-[#F3F6FA]/85 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
                   >
                     核心價值 UVP →
                   </button>
                   <button
                     onclick="navigateTo('projects')"
-                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-white/80 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
+                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-[#F3F6FA]/85 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
                   >
                     探索工程實績 →
                   </button>
@@ -1272,10 +1272,10 @@
             </div>
           </section>
 
-          <section id="uvp-metrics-section" class="bg-[#F1F5F9] border-b border-slate-200 py-12 sm:py-14 scroll-mt-20">
+          <section id="uvp-metrics-section" class="bg-[#DFE6EF] border-b border-slate-200 py-12 sm:py-14 scroll-mt-20">
             <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
               <div id="dynamicMetricsBar" class="metrics-bar grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
+                <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
                   <div class="flex items-center gap-4">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
                       <svg class="w-10 h-10 sm:w-11 sm:h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1297,7 +1297,7 @@
                   <div class="metric-progress mt-4 h-0.5 bg-slate-200 overflow-hidden"><span></span></div>
                 </div>
 
-                <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
+                <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
                   <div class="flex items-center gap-4">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
                       <svg class="w-10 h-10 sm:w-11 sm:h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1318,7 +1318,7 @@
                   <div class="metric-progress mt-4 h-0.5 bg-slate-200 overflow-hidden"><span></span></div>
                 </div>
 
-                <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
+                <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
                   <div class="flex items-center gap-4">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
                       <svg class="w-10 h-10 sm:w-11 sm:h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1345,7 +1345,7 @@
                   <div class="metric-progress mt-4 h-0.5 bg-slate-200 overflow-hidden"><span></span></div>
                 </div>
 
-                <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
+                <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
                   <div class="flex items-center gap-4">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
                       <svg class="w-10 h-10 sm:w-11 sm:h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1385,7 +1385,7 @@
               ${EXPERTISE_CARDS.map((item) => `
                 <button
                   onclick="openExpertiseProjects('${item.key}')"
-                  class="expertise-card group bg-white border border-slate-200 rounded-lg px-3.5 py-6 sm:px-4 sm:py-8 text-center flex flex-col items-center justify-between min-h-[164px] sm:min-h-[196px]"
+                  class="expertise-card group bg-[#F3F6FA] border border-slate-200 rounded-lg px-3.5 py-6 sm:px-4 sm:py-8 text-center flex flex-col items-center justify-between min-h-[164px] sm:min-h-[196px]"
                 >
                   <div class="pt-1 transition-transform duration-300 group-hover:scale-105">
                     ${item.icon}
@@ -1399,7 +1399,7 @@
             </div>
           </section>
 
-          <section class="bg-[#F1F5F9] border-y border-slate-200 py-14 sm:py-20">
+          <section class="bg-[#DFE6EF] border-y border-slate-200 py-14 sm:py-20">
             <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
                 <div class="flex flex-wrap items-baseline gap-3 sm:gap-4">
@@ -1413,7 +1413,7 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 ${PROJECTS_DATA.slice(0, 4).map((prj) => `
-                  <article onclick="openProjectModal('${prj.id}')" class="craft-card group cursor-pointer bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col">
+                  <article onclick="openProjectModal('${prj.id}')" class="craft-card group cursor-pointer bg-[#F3F6FA] border border-slate-200 rounded-lg overflow-hidden flex flex-col">
                     <div class="relative w-full h-48 sm:h-44 bg-[#0B1118] overflow-hidden border-b border-slate-200">
                       <img
                         src="${prj.image || 'ABA7900E-EF4F-477B-A1C6-2B45EDA30E18_2.jpg'}"
@@ -1623,16 +1623,16 @@
                 <button onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-brass text-white text-xs font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
                   專業領域（五大核心服務）
                 </button>
-                <button onclick="document.getElementById('chairman-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-white border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                <button onclick="document.getElementById('chairman-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-[#F3F6FA] border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
                   經營理念
                 </button>
-                <button onclick="document.getElementById('org-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-white border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                <button onclick="document.getElementById('org-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-[#F3F6FA] border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
                   組織架構
                 </button>
-                <button onclick="document.getElementById('tbm-plant-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-white border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                <button onclick="document.getElementById('tbm-plant-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-[#F3F6FA] border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
                   機械維修與整備廠
                 </button>
-                <button onclick="document.getElementById('milestones-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-white border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                <button onclick="document.getElementById('milestones-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-[#F3F6FA] border border-slate-300 text-slate-700 text-xs font-medium tracking-wider hover:border-brass transition-colors">
                   發展沿革
                 </button>
               </div>
@@ -1647,7 +1647,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               ${SERVICES_DATA.map((srv) => `
-                <div class="craft-card bg-white border border-slate-200 rounded-lg p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                <div class="craft-card bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 sm:p-7 flex flex-col justify-between space-y-4">
                   <div class="space-y-3">
                     <div class="text-xs font-mono text-brass tracking-wider">${srv.code}</div>
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-navy">${srv.title}</h3>
@@ -1671,10 +1671,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
               <div class="lg:col-span-5 space-y-5 sm:space-y-6">
-                <div class="bg-white p-3.5 sm:p-4 rounded-lg border border-slate-200">
+                <div class="bg-[#F3F6FA] p-3.5 sm:p-4 rounded-lg border border-slate-200">
                   ${renderTunnelArtwork('power-conduit', 'h-56 sm:h-72')}
                 </div>
-                <div class="p-5 sm:p-6 rounded-lg bg-white border border-slate-200 text-slate-700 space-y-3">
+                <div class="p-5 sm:p-6 rounded-lg bg-[#F3F6FA] border border-slate-200 text-slate-700 space-y-3">
                   <div class="text-xs font-mono text-brass tracking-widest">THREE PILLARS OF BELIEF</div>
                   <ul class="space-y-2.5 text-sm">
                     <li class="flex items-start gap-2.5"><span class="text-brass">01.</span><span>對地質保持敬畏，用精準工藝取代僥倖</span></li>
@@ -1705,22 +1705,22 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">DEPT 01</div>
                 <h3 class="font-serif text-lg font-bold text-navy">工程管理處</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">統籌潛盾、推進、電力洞道、捷運與下水道專案施工進度、工法規劃與介面協調。</p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">DEPT 02</div>
                 <h3 class="font-serif text-lg font-bold text-navy">機電整備與維修廠</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">桃園新屋機械廠、機修場與料場基地，專責潛盾機、推進設備與油壓系統整備。</p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">DEPT 03</div>
                 <h3 class="font-serif text-lg font-bold text-navy">品管與職安衛中心</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">落實三級品管、自主安全衛生管理、AIoT 洞內氣體與人員定位監測。</p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">DEPT 04</div>
                 <h3 class="font-serif text-lg font-bold text-navy">採購與行政管理部</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">環片與工程資材供應鏈管理、教育訓練、財務稽核與企業永續推動。</p>
@@ -1729,7 +1729,7 @@
           </section>
 
           <section id="tbm-plant-section" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-16 scroll-mt-24">
-            <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-10">
+            <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-10">
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 pb-6 border-b border-slate-200">
                 <div>
                   <span class="text-xs font-mono tracking-widest text-brass uppercase">PROPRIETARY TBM PLANT · 互動式工藝解析</span>
@@ -1740,14 +1740,14 @@
 
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 my-5 sm:my-6">
                 ${Object.entries(TBM_ZONES).map(([key, item]) => `
-                  <button onclick="selectTbmZone('${key}')" class="p-3 sm:p-3.5 rounded text-left border transition-all ${activeTbmZone === key ? 'bg-brass text-white border-brass shadow-sm font-semibold' : 'bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-brass'}">
+                  <button onclick="selectTbmZone('${key}')" class="p-3 sm:p-3.5 rounded text-left border transition-all ${activeTbmZone === key ? 'bg-brass text-white border-brass shadow-sm font-semibold' : 'bg-[#E9EEF4] text-slate-700 border-slate-200 hover:border-brass'}">
                     <div class="text-[10px] font-mono ${activeTbmZone === key ? 'text-white/80' : 'text-slate-500'}">${item.code.split('//')[0]}</div>
                     <div class="text-xs sm:text-sm font-bold mt-1">${item.title.slice(0, 8)}</div>
                   </button>
                 `).join('')}
               </div>
 
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#F8FAFC] p-5 sm:p-8 rounded-lg border border-slate-200">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#E9EEF4] p-5 sm:p-8 rounded-lg border border-slate-200">
                 <div class="lg:col-span-5">
                   <div class="bg-[#111C28] rounded-lg p-4 sm:p-5 border border-slate-200">
                     <svg class="w-full h-48 sm:h-56" viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1768,7 +1768,7 @@
                   <p class="text-sm sm:text-base text-slate-600 leading-[1.85]">${zone.desc}</p>
                   <div class="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
                     ${zone.metrics.map((m) => `
-                      <span class="px-3 py-1.5 rounded bg-slate-100 border border-slate-200 text-xs font-mono text-slate-700">✓ ${m}</span>
+                      <span class="px-3 py-1.5 rounded bg-[#DFE6EF] border border-slate-200 text-xs font-mono text-slate-700">✓ ${m}</span>
                     `).join('')}
                   </div>
                 </div>
@@ -1836,7 +1836,7 @@
               <h1 class="font-serif text-2xl sm:text-4xl font-bold text-navy">五大領域潛盾與推進代表性工程實績</h1>
               <div class="flex flex-wrap gap-2 sm:gap-2.5 mt-6 sm:mt-8">
                 ${tabs.map((t) => `
-                  <button onclick="filterProjects('${t.key}')" class="min-h-[40px] px-3.5 sm:px-4 py-2 rounded text-xs sm:text-sm font-medium transition-colors border ${currentProjectFilter === t.key ? 'bg-brass text-white border-brass font-semibold' : 'bg-white text-slate-700 border-slate-200 hover:border-brass'}">
+                  <button onclick="filterProjects('${t.key}')" class="min-h-[40px] px-3.5 sm:px-4 py-2 rounded text-xs sm:text-sm font-medium transition-colors border ${currentProjectFilter === t.key ? 'bg-brass text-white border-brass font-semibold' : 'bg-[#F3F6FA] text-slate-700 border-slate-200 hover:border-brass'}">
                     ${t.label}
                   </button>
                 `).join('')}
@@ -1847,7 +1847,7 @@
           <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-16">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               ${filtered.map((prj) => `
-                <article onclick="openProjectModal('${prj.id}')" class="craft-card cursor-pointer bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col">
+                <article onclick="openProjectModal('${prj.id}')" class="craft-card cursor-pointer bg-[#F3F6FA] border border-slate-200 rounded-lg overflow-hidden flex flex-col">
                   <div class="p-3.5 sm:p-4 pb-0">
                     ${renderTunnelArtwork(prj.artwork, 'h-52 sm:h-64')}
                   </div>
@@ -1928,7 +1928,7 @@
           <p class="text-xs text-slate-500">業主單位: ${prj.client}</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 bg-[#F8FAFC] border border-slate-200 px-4 sm:px-5 py-4 rounded-lg text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 bg-[#E9EEF4] border border-slate-200 px-4 sm:px-5 py-4 rounded-lg text-xs">
           ${prj.specs.map((spec) => `
             <div>
               <div class="text-slate-500">${spec.label}</div>
@@ -1963,7 +1963,7 @@
               <h1 class="font-serif text-2xl sm:text-4xl font-bold text-navy">最新消息、媒體報導與產業觀點</h1>
               <div class="flex flex-wrap gap-2 sm:gap-2.5 mt-6 sm:mt-7">
                 ${categories.map((cat) => `
-                  <button onclick="filterNews('${cat}')" class="min-h-[40px] px-3.5 sm:px-4 py-2 rounded text-xs sm:text-sm font-medium transition-colors border ${currentNewsFilter === cat ? 'bg-brass text-white border-brass font-semibold' : 'bg-white text-slate-700 border-slate-200 hover:border-brass'}">
+                  <button onclick="filterNews('${cat}')" class="min-h-[40px] px-3.5 sm:px-4 py-2 rounded text-xs sm:text-sm font-medium transition-colors border ${currentNewsFilter === cat ? 'bg-brass text-white border-brass font-semibold' : 'bg-[#F3F6FA] text-slate-700 border-slate-200 hover:border-brass'}">
                     ${cat === 'all' ? '全部消息' : cat}
                   </button>
                 `).join('')}
@@ -1974,7 +1974,7 @@
           <section class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-14">
             <div class="divide-y divide-slate-200 border-y border-slate-200">
               ${filtered.map((item) => `
-                <article onclick="openNewsModal('${item.id}')" class="py-6 sm:py-7 cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-100 px-2 sm:px-3 rounded transition-colors">
+                <article onclick="openNewsModal('${item.id}')" class="py-6 sm:py-7 cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#DFE6EF] px-2 sm:px-3 rounded transition-colors">
                   <div class="space-y-2 max-w-3xl">
                     <div class="flex items-center gap-3">
                       <span class="font-mono text-xs text-slate-500">${item.date}</span>
@@ -2054,21 +2054,21 @@
           </section>
 
           <section id="honors-section" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-12 sm:space-y-14 scroll-mt-24">
-            <div class="bg-white border border-brass/35 rounded-lg p-6 sm:p-10 space-y-6">
+            <div class="bg-[#F3F6FA] border border-brass/35 rounded-lg p-6 sm:p-10 space-y-6">
               <div class="text-xs font-mono tracking-[0.2em] text-brass">HONORS OVERVIEW · 我們的榮耀總覽</div>
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy">國家級品質、工安與國際非開挖協會肯定</h2>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                <div class="bg-[#F8FAFC] border border-slate-200 rounded p-5 space-y-2">
+                <div class="bg-[#E9EEF4] border border-slate-200 rounded p-5 space-y-2">
                   <div class="text-xs font-mono text-brass">行政院公共工程委員會</div>
                   <div class="font-serif text-lg font-bold text-navy">全國品質特優獎</div>
                   <p class="text-xs text-slate-600 leading-relaxed">大彎金泰段污水下水道乙幹管工程經台北市政府評鑑優等後獲頒全國品質特優獎。</p>
                 </div>
-                <div class="bg-[#F8FAFC] border border-slate-200 rounded p-5 space-y-2">
+                <div class="bg-[#E9EEF4] border border-slate-200 rounded p-5 space-y-2">
                   <div class="text-xs font-mono text-brass">台北市政府勞工安全衛生評鑑</div>
                   <div class="font-serif text-lg font-bold text-navy">勞安自主管理績優特優表揚</div>
                   <p class="text-xs text-slate-600 leading-relaxed">落實高風險地下作業自主安全衛生管理制度，獲頒特優表揚。</p>
                 </div>
-                <div class="bg-[#F8FAFC] border border-slate-200 rounded p-5 space-y-2">
+                <div class="bg-[#E9EEF4] border border-slate-200 rounded p-5 space-y-2">
                   <div class="text-xs font-mono text-brass">世界非開挖協會（ISTT）</div>
                   <div class="font-serif text-lg font-bold text-navy">第 15 屆年會指定國際觀摩工地</div>
                   <p class="text-xs text-slate-600 leading-relaxed">吸引全球 15 個國家地區專家學者蒞臨實地觀摩非開挖推進工法。</p>
@@ -2081,7 +2081,7 @@
               <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-6 sm:mb-8">七大永續與管理實踐面向</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 ${practices.map((item) => `
-                  <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2.5">
+                  <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-5 sm:p-6 space-y-2.5">
                     <div class="text-xs font-mono text-sage">${item.code}</div>
                     <h3 class="font-serif text-lg font-bold text-navy">${item.title}</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
@@ -2121,17 +2121,17 @@
 
           <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10 sm:space-y-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              <div class="bg-white border border-slate-200 rounded-lg p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">WORK ENVIRONMENT</div>
                 <h2 class="font-serif text-lg font-bold text-navy">工作環境</h2>
                 <p class="text-sm text-slate-600 leading-relaxed">結合數位化 PMIS 管理系統、智慧安全工地與桃園新屋機械廠基地，提供安全且專業的工程舞台。</p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-lg p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">BENEFITS</div>
                 <h2 class="font-serif text-lg font-bold text-navy">員工福利</h2>
                 <p class="text-sm text-slate-600 leading-relaxed">完善團體保險、工程專案獎金、專業證照補助、定期健康檢查與在職技術培訓。</p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-lg p-6 space-y-2">
+              <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 space-y-2">
                 <div class="text-xs font-mono text-brass">CAMPUS RECRUITMENT</div>
                 <h2 class="font-serif text-lg font-bold text-navy">校園徵才</h2>
                 <p class="text-sm text-slate-600 leading-relaxed">歡迎土木、營建、大地、機械與電機相關科系應屆畢業生加入，由資深主任工程師一對一帶領。</p>
@@ -2140,7 +2140,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               ${jobs.map((job) => `
-                <div class="craft-card bg-white border border-slate-200 rounded-lg p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="craft-card bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 sm:p-7 flex flex-col justify-between space-y-5">
                   <div class="space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span class="text-brass font-medium">${job.dept}</span>
@@ -2189,7 +2189,7 @@
           <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12 sm:py-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
               <div class="lg:col-span-5 space-y-6">
-                <div class="bg-white border border-slate-200 rounded-lg p-6 sm:p-7 space-y-4">
+                <div class="bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 sm:p-7 space-y-4">
                   <h2 class="font-serif text-xl font-bold text-navy">豐順營造股份有限公司</h2>
                   <div class="space-y-2.5 text-sm text-slate-600">
                     <p><strong class="text-brass">總公司營運處：</strong>台北市中山區中山北路三段49號2樓之1</p>
@@ -2199,21 +2199,21 @@
                 </div>
               </div>
 
-              <div class="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 sm:p-10">
+              <div class="lg:col-span-7 bg-[#F3F6FA] border border-slate-200 rounded-lg p-6 sm:p-10">
                 <form onsubmit="handleContactSubmit(event)" class="space-y-5">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
                       <label class="block text-xs font-medium text-slate-600 mb-1.5" for="contact-name">聯絡人姓名 *</label>
-                      <input id="contact-name" type="text" required placeholder="請輸入您的姓名" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#F8FAFC] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass" />
+                      <input id="contact-name" type="text" required placeholder="請輸入您的姓名" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#E9EEF4] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass" />
                     </div>
                     <div>
                       <label class="block text-xs font-medium text-slate-600 mb-1.5" for="contact-phone">聯絡電話 *</label>
-                      <input id="contact-phone" type="tel" required placeholder="請輸入市話或手機號碼" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#F8FAFC] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass" />
+                      <input id="contact-phone" type="tel" required placeholder="請輸入市話或手機號碼" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#E9EEF4] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass" />
                     </div>
                   </div>
                   <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1.5" for="contact-subject">諮詢類別</label>
-                    <select id="contact-subject" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#F8FAFC] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass">
+                    <select id="contact-subject" class="w-full min-h-[46px] px-4 py-3 rounded bg-[#E9EEF4] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass">
                       <option value="工程標案與潛盾技術諮詢">工程標案與潛盾技術諮詢</option>
                       <option value="工程師經驗分享與技術交流">工程師經驗分享與技術交流</option>
                       <option value="合作夥伴與分包協力洽談">合作夥伴與分包協力洽談</option>
@@ -2222,7 +2222,7 @@
                   </div>
                   <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1.5" for="contact-message">需求說明 *</label>
-                    <textarea id="contact-message" rows="5" required placeholder="請簡述您的工程需求或合作方向..." class="w-full px-4 py-3 rounded bg-[#F8FAFC] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass"></textarea>
+                    <textarea id="contact-message" rows="5" required placeholder="請簡述您的工程需求或合作方向..." class="w-full px-4 py-3 rounded bg-[#E9EEF4] border border-slate-200 text-navy text-base sm:text-sm focus:outline-none focus:border-brass"></textarea>
                   </div>
                   <button type="submit" class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded bg-brass text-white text-sm font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
                     確認送出訊息 →
