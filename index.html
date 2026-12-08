@@ -51,7 +51,6 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* 手機版動態視窗高度適配（避免 iOS Safari 網址列遮擋底部按鈕） */
     .hero-viewport {
       min-height: calc(100vh - 4.5rem);
       min-height: calc(100svh - 4.5rem);
@@ -118,7 +117,6 @@
       font-weight: 600;
     }
 
-    /* 桌面寬螢幕側邊垂直錨點導覽 */
     .side-rail {
       position: fixed;
       right: 18px;
@@ -160,7 +158,6 @@
       font-weight: 600;
     }
 
-    /* 全螢幕網站地圖 MENU 覆蓋層（支援手機安全區域捲動） */
     .mega-overlay {
       position: fixed;
       inset: 0;
@@ -202,7 +199,6 @@
       color: #C5A059;
     }
 
-    /* 僅在具備滑鼠游標的裝置啟用 Hover 浮起動畫，避免手機和平板點擊卡頓 */
     @media (hover: hover) {
       .mega-link:hover {
         color: #C5A059;
@@ -253,9 +249,9 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
 
-  <!-- 主導覽列：手機 h-[72px]、平板/桌機 h-20 -->
+  <!-- 主導覽列 -->
   <header class="sticky top-0 z-40 w-full bg-[#0D131A]/94 backdrop-blur-md border-b border-white/10 pt-[env(safe-area-inset-top)]">
-    <div class="w-full px-4 sm:px-8 lg:px-14 xl:px-20 h-[72px] lg:h-20 flex items-center justify-between gap-3">
+    <div class="w-full px-4 sm:px-8 lg:px-14 xl:px-20 h-[72px] lg:h-20 flex items-center justify-between gap-2 sm:gap-3">
 
       <!-- 企業識別標誌 -->
       <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3.5 text-left group focus:outline-none min-w-0" aria-label="豐順營造股份有限公司（點擊返回首頁）">
@@ -274,17 +270,17 @@
         </svg>
 
         <div class="min-w-0">
-          <div class="text-[15px] sm:text-lg lg:text-xl font-bold tracking-[0.1em] sm:tracking-[0.14em] text-white leading-tight group-hover:text-brass transition-colors truncate">
+          <div class="text-[14px] sm:text-lg lg:text-xl font-bold tracking-[0.08em] sm:tracking-[0.14em] text-white leading-tight group-hover:text-brass transition-colors truncate">
             豐順營造股份有限公司
           </div>
-          <div class="hidden xs:block sm:block text-[9px] sm:text-[10px] font-mono tracking-[0.14em] sm:tracking-[0.16em] text-slate-400 mt-0.5 truncate">
+          <div class="hidden sm:block text-[9px] sm:text-[10px] font-mono tracking-[0.14em] sm:tracking-[0.16em] text-slate-400 mt-0.5 truncate">
             FENG SHUN CONSTRUCTION CO., LTD.
           </div>
         </div>
       </button>
 
       <!-- 桌面版導覽項目（1280px 以上顯示） -->
-      <nav class="hidden xl:flex items-center space-x-6 text-[13.5px] font-medium text-slate-200 shrink-0" aria-label="主導覽選單">
+      <nav class="hidden xl:flex items-center space-x-5 text-[13.5px] font-medium text-slate-200 shrink-0" aria-label="主導覽選單">
         <button onclick="navigateTo('home', 'uvp-metrics-section')" data-nav="uvp" class="nav-link py-2 whitespace-nowrap hover:text-brass">核心價值 UVP</button>
         <button onclick="navigateTo('about')" data-nav="about" class="nav-link py-2 whitespace-nowrap hover:text-brass">關於豐順</button>
         <button onclick="navigateTo('about', 'services-section')" data-nav="expertise" class="nav-link py-2 whitespace-nowrap hover:text-brass">專業領域</button>
@@ -296,15 +292,24 @@
         <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link py-2 whitespace-nowrap hover:text-brass">工程交流</button>
       </nav>
 
-      <!-- 右側 MENU ≡ 按鈕（加高觸控熱區至少 44px，適合手機與平板點擊） -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- 右側功能按鈕群：淺色版切換鈕 + MENU ≡ 按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <a
+          href="light.html"
+          class="inline-flex items-center justify-center min-h-[44px] px-3 sm:px-3.5 py-2 border border-brass/60 bg-brass/10 hover:bg-brass hover:text-[#0D131A] text-brass text-xs font-medium tracking-[0.12em] whitespace-nowrap transition-colors"
+          aria-label="切換至淺色版網頁"
+          title="切換至淺色版網頁"
+        >
+          淺色版
+        </a>
+
         <button
           id="openMegaMenuBtn"
           onclick="openMegaMenu()"
-          class="inline-flex items-center justify-center gap-2.5 sm:gap-3 min-h-[44px] px-3.5 sm:px-4 py-2 border border-white/30 bg-white/[0.04] hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.2em] transition-colors"
+          class="inline-flex items-center justify-center gap-2 sm:gap-3 min-h-[44px] px-3 sm:px-4 py-2 border border-white/30 bg-white/[0.04] hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.2em] transition-colors"
           aria-label="開啟網站全覽選單"
         >
-          <span>MENU</span>
+          <span class="hidden xs:inline sm:inline">MENU</span>
           <span class="flex flex-col gap-[3.5px] w-4" aria-hidden="true">
             <span class="block h-[1.5px] w-full bg-current"></span>
             <span class="block h-[1.5px] w-full bg-current"></span>
@@ -323,19 +328,25 @@
           <div class="text-base sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.14em] text-white truncate">豐順營造股份有限公司</div>
           <div class="text-[10px] sm:text-[11px] font-mono tracking-[0.18em] sm:tracking-[0.22em] text-slate-400 mt-1">FENG SHUN CONSTRUCTION · SITE NAVIGATION</div>
         </div>
-        <button
-          id="closeMegaMenuBtn"
-          onclick="closeMegaMenu()"
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 border border-white/30 hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.2em] transition-colors shrink-0"
-        >
-          <span>CLOSE</span>
-          <span class="text-base leading-none">×</span>
-        </button>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            href="light.html"
+            class="inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 border border-brass/60 bg-brass/10 hover:bg-brass hover:text-[#0D131A] text-brass text-xs font-medium tracking-[0.12em] transition-colors"
+          >
+            切換至淺色版
+          </a>
+          <button
+            id="closeMegaMenuBtn"
+            onclick="closeMegaMenu()"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 border border-white/30 hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.2em] transition-colors"
+          >
+            <span>CLOSE</span>
+            <span class="text-base leading-none">×</span>
+          </button>
+        </div>
       </div>
 
-      <!-- 手機 1 欄、平板 2 欄、桌機 4 欄 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 pt-8 sm:pt-12 pb-16">
-        <!-- 第 1 欄：關於豐順 ABOUT -->
         <div>
           <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-2.5 mb-3 border-b border-white/15">
             關於豐順 ABOUT
@@ -350,7 +361,6 @@
           </ul>
         </div>
 
-        <!-- 第 2 欄：專業領域 PROFESSIONAL + 工程實績 PROJECTS -->
         <div class="space-y-8">
           <div>
             <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-2.5 mb-3 border-b border-white/15">
@@ -379,7 +389,6 @@
           </div>
         </div>
 
-        <!-- 第 3 欄：我們的榮耀 & 企業實踐 -->
         <div>
           <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-2.5 mb-3 border-b border-white/15">
             我們的榮耀 &amp; 企業實踐
@@ -396,7 +405,6 @@
           </ul>
         </div>
 
-        <!-- 第 4 欄：人才招募 & 新聞交流 -->
         <div class="space-y-8">
           <div>
             <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-2.5 mb-3 border-b border-white/15">
@@ -452,7 +460,7 @@
   <!-- 主要內容容器 -->
   <main id="app-content" class="flex-grow"></main>
 
-  <!-- 企業頁尾（手機 1 欄、平板 2 欄、桌機 12 欄網格） -->
+  <!-- 企業頁尾 -->
   <footer class="w-full bg-[#090E14] text-slate-200 mt-16 sm:mt-24 border-t-4 border-brass">
     <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14 border-b border-white/10 items-start">
@@ -504,12 +512,15 @@
 
       <div class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
         <div>© 2026 豐順營造股份有限公司</div>
-        <div class="font-mono">FENG SHUN CONSTRUCTION CO., LTD.</div>
+        <div class="flex items-center gap-4 font-mono">
+          <a href="light.html" class="text-brass hover:underline">切換至淺色版</a>
+          <span>FENG SHUN CONSTRUCTION CO., LTD.</span>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- 工程案例詳情 Modal（手機近滿版好滑動、平板/桌機居中視窗） -->
+  <!-- 工程案例詳情 Modal -->
   <div id="project-modal" onclick="if(event.target === this) closeModal('project-modal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
     <div class="bg-[#141D27] border-t sm:border border-white/15 rounded-t-2xl sm:rounded-lg max-w-3xl w-full max-h-[92svh] sm:max-h-[90vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
       <div class="sticky top-0 z-10 bg-[#141D27]/95 backdrop-blur px-5 sm:px-8 pt-4 pb-3 flex items-center justify-between border-b border-white/10">
@@ -544,7 +555,6 @@
   </div>
 
   <script>
-    /* 1. 專業工程領域 OUR EXPERTISE */
     const EXPERTISE_CARDS = [
       {
         key: 'shield',
@@ -646,7 +656,6 @@
       }
     ];
 
-    /* 2. 完整服務項目 */
     const SERVICES_DATA = [
       {
         code: '01 · SHIELD TUNNELING',
@@ -759,7 +768,6 @@
       `;
     }
 
-    /* 3. 工程實績資料 */
     const PROJECTS_DATA = [
       {
         id: 'PRJ-2025-01',
@@ -948,7 +956,6 @@
       }
     ];
 
-    /* 4. 新聞與交流資料 */
     const NEWS_DATA = [
       {
         id: 'NEWS-01',
@@ -1196,7 +1203,6 @@
     function buildHomeView() {
       return `
         <div class="view-fade-in">
-          <!-- Hero 主視覺區塊：支援手機動態視窗高度 -->
           <section class="relative overflow-hidden border-b border-white/10 bg-[#0A0F15] hero-viewport flex items-center">
             <div class="absolute inset-0 z-0 pointer-events-none select-none">
               <img
@@ -1248,7 +1254,6 @@
                   從線稿設計到襯砌洞道成型，每一環皆承載地層穩定與城市安全。專精潛盾工程、泥濃式推進、長距離曲線推進、超高壓電力洞道、交通隧道與下水道建設。
                 </p>
 
-                <!-- 手機版雙按鈕等寬易點、平板/桌機並排 -->
                 <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-3">
                   <button
                     onclick="document.getElementById('uvp-metrics-section').scrollIntoView({behavior:'smooth'})"
@@ -1267,7 +1272,6 @@
             </div>
           </section>
 
-          <!-- 核心價值 UVP 數據指標列：手機 1 欄、平板 2 欄、桌機 4 欄 -->
           <section id="uvp-metrics-section" class="bg-[#111922] border-b border-white/10 py-12 sm:py-14 scroll-mt-20">
             <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
               <div id="dynamicMetricsBar" class="metrics-bar grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -1366,7 +1370,6 @@
             </div>
           </section>
 
-          <!-- 專業工程領域 OUR EXPERTISE：手機 2 欄、平板 3 欄、桌機 6 欄 -->
           <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-10">
               <div class="flex flex-wrap items-baseline gap-3 sm:gap-4">
@@ -1396,7 +1399,6 @@
             </div>
           </section>
 
-          <!-- 精選工程實績 OUR PROJECTS：手機 1 欄、平板 2 欄、桌機 4 欄 -->
           <section class="bg-[#111922] border-y border-white/10 py-14 sm:py-20">
             <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
@@ -1441,7 +1443,6 @@
             </div>
           </section>
 
-          <!-- 安全・品質・永續橫幅（搭配生成的永續工程全景底圖 + 半透明深海藍綠漸層遮罩） -->
           <section class="relative overflow-hidden border-b border-white/10 bg-[#0B1722] py-14 sm:py-16 lg:py-20">
             <div class="absolute inset-0 z-0 pointer-events-none select-none">
               <img
@@ -1485,7 +1486,6 @@
                   </div>
                 </div>
 
-                <!-- 手機 2x2 網格、平板/桌機 4 欄 -->
                 <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-6 text-center">
                   <button onclick="navigateTo('esg')" class="group space-y-2.5 sm:space-y-3 p-3.5 sm:p-3 rounded bg-[#0B1722]/40 hover:bg-[#0B1722]/65 border border-white/10 hover:border-brass/50 transition-all">
                     <svg class="w-10 h-10 sm:w-11 sm:h-11 text-brass mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1532,7 +1532,6 @@
             </div>
           </section>
 
-          <!-- 董事長理念與新聞中心雙欄 -->
           <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <div onclick="navigateTo('about', 'chairman-section')" class="group cursor-pointer lg:col-span-5 bg-gradient-to-br from-[#1B3654] to-[#111C29] border border-white/15 text-white rounded-lg p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
@@ -1620,7 +1619,6 @@
                 豐順營造股份有限公司創立於民國 73 年 12 月，為甲級綜合營造廠。專精潛盾工程（土壓平衡／泥水加壓）、泥濃式推進工程、推進工程（長距離曲線）、用戶接管與機械維修整備，並於桃園新屋建置自有機械廠、機修場與料場基地。
               </p>
 
-              <!-- 手機版可橫向滑動或自動折行之錨點標籤 -->
               <div class="flex flex-wrap gap-2.5 mt-7 sm:mt-8 pt-6 border-t border-white/10">
                 <button onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})" class="min-h-[40px] px-4 py-2 rounded bg-brass text-[#0D131A] text-xs font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
                   專業領域（五大核心服務）
@@ -1867,7 +1865,6 @@
                       <p class="text-sm text-slate-300 leading-[1.8]">${prj.summary}</p>
                     </div>
 
-                    <!-- 手機版 1 欄或 3 欄自動對齊 -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-white/10 text-xs">
                       <div>
                         <div class="text-slate-400">隧道內徑 / 機具</div>
@@ -2029,7 +2026,6 @@
       modal.classList.remove('flex');
     }
 
-    /* 5. 我們的榮耀 & 企業實踐 */
     function buildEsgView() {
       const practices = [
         { code: '01 · CSR', title: 'CSR 企業永續經營', desc: '秉持誠信履約與社會責任，打造穩健、透明且具備長期競爭力的甲級營造團隊。' },
