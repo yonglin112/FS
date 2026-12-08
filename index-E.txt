@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>豐順營造股份有限公司 | 深耕地下工程四十年</title>
+  <style>
+    :root {
+      --bg-main: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-dark: #0f1c29;
+      --bg-navy: #162a3d;
+      --accent-gold: #d99b26;
+      --accent-gold-hover: #bc8217;
+      --accent-blue: #1d5fa7;
+      --ink-main: #1a242e;
+      --ink-muted: #586775;
+      --line: #dce3ea;
+      --radius: 8px;
+      --shadow: 0 12px 30px rgba(15, 28, 41, 0.08);
+    }
+
+    /* B版：穩健企業感（白底理性式＋工程藍） */
+    body.theme-b {
+      --bg-main: #f7f9fb;
+      --accent-gold: #1d5fa7;
+      --accent-gold-hover: #154880;
+    }
+
+    /* C版：現代品牌版（深藍＋金點綴＋高留白卡片） */
+    body.theme-c {
+      --bg-main: #eef2f6;
+      --bg-dark: #112233;
+      --accent-gold: #c98a1a;
+      --accent-gold-hover: #a87010;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--ink-main);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 28, 41, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 40px;
+      width: auto;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      object-fit: contain;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .brand-en {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      color: #b8c9d8;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 10px 4px;
+      color: #e6eef5;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover > .nav-link {
+      color: #fff;
+      border-bottom-color: var(--accent-gold);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 225px;
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      padding: 6px 0;
+      display: none;
+      z-index: 100;
+    }
+
+    .nav-item:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      color: var(--ink-main);
+    }
+
+    .dropdown a:hover {
+      background: var(--bg-main);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .style-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 6px;
+    }
+
+    .style-btn {
+      background: transparent;
+      color: #cbd8e3;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .style-btn.active {
+      background: var(--accent-gold);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-dark);
+      color: #e6eef5;
+      padding: 14px 5% 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-group {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-group-title {
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mobile-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.82rem;
+      color: #b8c9d8;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(95deg, rgba(12, 23, 35, 0.92) 0%, rgba(15, 28, 41, 0.76) 55%, rgba(15, 28, 41, 0.55) 100%),
+        url("assets/穹頂下的隧道掘進機.png") center/cover no-repeat,
+        linear-gradient(135deg, #0d1b28 0%, #1d3b56 100%);
+      color: #fff;
+      padding: 84px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      color: #f4c150;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.24;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero-sub-en {
+      font-size: 0.86rem;
+      letter-spacing: 0.2em;
+      color: #c8d7e4;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #dde7f0;
+      font-size: 1rem;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+
+    .hero-preview-card {
+      background: rgba(15, 28, 41, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: block;
+      background: #1b2e40;
+    }
+
+    .hero-preview-caption {
+      font-size: 0.86rem;
+      color: #dce6ef;
+    }
+
+    /* KPI Strip (from PPT) */
+    .kpi-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--line);
+      padding: 26px 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent-gold);
+      background: var(--bg-main);
+      border-radius: 4px;
+    }
+
+    .kpi-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1.2;
+    }
+
+    .kpi-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-top: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      color: var(--bg-navy);
+      font-weight: 800;
+    }
+
+    .sec-en {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+      margin-left: 10px;
+      font-weight: 700;
+    }
+
+    .sec-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 7px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-surface);
+      color: var(--ink-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-box h3 {
+      font-size: 1.18rem;
+      color: var(--bg-navy);
+      margin-bottom: 10px;
+    }
+
+    .panel-box p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    .detail-list {
+      margin-top: 10px;
+      padding-left: 20px;
+      color: var(--ink-main);
+      font-size: 0.91rem;
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-blue);
+      padding: 2px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      color: var(--bg-navy);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .detail-trigger {
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .detail-trigger:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    /* Newsroom */
+    .news-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .news-row {
+      display: grid;
+      grid-template-columns: 112px 108px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .news-row:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .news-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #e7f0fa;
+      padding: 2px 9px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .news-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .news-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .news-toggle:hover {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .news-body {
+      grid-column: 1 / -1;
+      display: none;
+      background: var(--bg-main);
+      padding: 12px 14px;
+      border-radius: 5px;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    .news-body.open {
+      display: block;
+    }
+
+    /* Modal for 7 Subpages */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 28, 41, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 130;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      width: min(900px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      border-top: 4px solid var(--accent-gold);
+      padding: 26px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: var(--bg-dark);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .subpage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .subpage-tab {
+      padding: 6px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--bg-main);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subpage-tab.active {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+
+    .subpage-content {
+      background: var(--bg-main);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #c8d7e4;
+      padding: 44px 0 32px;
+      font-size: 0.84rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 22px;
+      padding-bottom: 24px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-grid h4 {
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-grid p {
+      color: #9bb0c2;
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #889eb0;
+    }
+
+    .page-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent-gold);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      z-index: 80;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-list,
+      .style-switcher {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-block;
+      }
+      .hero-grid,
+      .kpi-grid,
+      .cards-3,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-row {
+        grid-template-columns: 1fr auto;
+      }
+      .news-date,
+      .news-cat {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body class="theme-a">
+  <header>
+    <div class="container header-inner">
+      <a href="#home" class="brand-box">
+        <img src="assets/fs.png" alt="豐順營造 FS 標誌" class="brand-logo-img" onerror="this.style.display='none'" />
+        <div class="brand-text-group">
+          <span class="brand-name">豐順營造股份有限公司</span>
+          <span class="brand-en">FENG SHUN CONSTRUCTION CO., LTD.</span>
+        </div>
+      </a>
+
+      <nav aria-label="主導覽選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#about" class="nav-link">關於豐順 About</a>
+            <div class="dropdown">
+              <a href="#about" data-jump="about" data-val="intro">公司簡介</a>
+              <a href="#about" data-jump="about" data-val="history">發展沿革</a>
+              <a href="#about" data-jump="about" data-val="philosophy">經營理念</a>
+              <a href="#about" data-jump="about" data-val="org">組織架構</a>
+              <a href="#about" data-jump="about" data-val="overseas">海外工程經驗</a>
+              <a href="#about" data-jump="about" data-val="cert">品質與認證</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#professional" class="nav-link">專業領域 Professional</a>
+            <div class="dropdown">
+              <a href="#professional" data-jump="prof" data-val="shield">潛盾工法介紹</a>
+              <a href="#professional" data-jump="prof" data-val="jacking">推進工法介紹</a>
+              <a href="#professional" data-jump="prof" data-val="connection">用戶接管</a>
+              <a href="#professional" data-jump="prof" data-val="maintenance">設備維修保養</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#projects" class="nav-link">工程實績 Projects</a>
+            <div class="dropdown">
+              <a href="#projects" data-jump="proj" data-val="all">全部工程實績</a>
+              <a href="#projects" data-jump="proj" data-val="mrt">捷運工程</a>
+              <a href="#projects" data-jump="proj" data-val="water">水利工程</a>
+              <a href="#projects" data-jump="proj" data-val="taipower">台電工程</a>
+              <a href="#projects" data-jump="proj" data-val="sewer">下水道工程</a>
+              <a href="#projects" data-jump="proj" data-val="overseas">海外工程</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#practice" class="nav-link">企業實踐</a>
+            <div class="dropdown">
+              <a href="#practice" data-jump="prac" data-val="csr">CSR 企業永續經營</a>
+              <a href="#practice" data-jump="prac" data-val="esg">ESG 永續、SDGs</a>
+              <a href="#practice" data-jump="prac" data-val="env">環境永續</a>
+              <a href="#practice" data-jump="prac" data-val="qa">品質管理</a>
+              <a href="#practice" data-jump="prac" data-val="social">社會共融</a>
+              <a href="#practice" data-jump="prac" data-val="osh">職業安全衛生</a>
+              <a href="#practice" data-jump="prac" data-val="neighbor">敦親睦鄰</a>
+              <a href="#practice" data-jump="prac" data-val="training">教育訓練</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#careers" class="nav-link">人才招募 Careers</a>
+            <div class="dropdown">
+              <a href="#careers" data-jump="career" data-val="join">加入豐順</a>
+              <a href="#careers" data-jump="career" data-val="env">工作環境</a>
+              <a href="#careers" data-jump="career" data-val="benefit">員工福利</a>
+              <a href="#careers" data-jump="career" data-val="campus">校園徵才</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#newsroom" class="nav-link">新聞中心 Newsroom</a>
+            <div class="dropdown">
+              <a href="#newsroom" data-jump="news" data-val="all">全部動態</a>
+              <a href="#newsroom" data-jump="news" data-val="latest">最新消息</a>
+              <a href="#newsroom" data-jump="news" data-val="media">媒體報導</a>
+              <a href="#newsroom" data-jump="news" data-val="awards">得獎紀錄</a>
+              <a href="#newsroom" data-jump="news" data-val="events">活動辦理</a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="#exchange" class="nav-link">工程交流天地 Exchange</a>
+            <div class="dropdown">
+              <a href="#exchange" data-jump="exch" data-val="industry">產業觀點&amp;合作經驗</a>
+              <a href="#exchange" data-jump="exch" data-val="engineer">工程師經驗分享</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <div class="style-switcher" aria-label="PPT 視覺風格切換">
+          <button class="style-btn active" type="button" data-theme="theme-a">A版</button>
+          <button class="style-btn" type="button" data-theme="theme-b">B版</button>
+          <button class="style-btn" type="button" data-theme="theme-c">C版</button>
+        </div>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">MENU</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-group">
+        <a href="#about" class="mobile-group-title">關於豐順 About</a>
+        <div class="mobile-sublinks">
+          <span>公司簡介</span><span>發展沿革</span><span>經營理念</span><span>組織架構</span><span>海外工程經驗</span><span>品質與認證</span>
+        </div>
+      </div>
+      <div class="mobile-group">
+        <a href="#professional" class="mobile-group-title">專業領域 Professional</a>
+        <div class="mobile-sublinks">
+          <span>潛盾工法介紹</span><span>推進工法介紹</span><span>用戶接管</span><span>設備維修保養</span>
+        </div>
+      </div>
+      <div class="mobile-group">
+        <a href="#projects" class="mobile-group-title">工程實績 Projects</a>
+        <div class="mobile-sublinks">
+          <span>捷運工程</span><span>水利工程</span><span>台電工程</span><span>下水道工程</span><span>海外工程</span>
+        </div>
+      </div>
+      <div class="mobile-group">
+        <a href="#practice" class="mobile-group-title">企業實踐</a>
+        <div class="mobile-sublinks">
+          <span>CSR 企業永續經營</span><span>ESG 永續、SDGs</span><span>環境永續</span><span>品質管理</span><span>社會共融</span><span>職業安全衛生</span><span>敦親睦鄰</span><span>教育訓練</span>
+        </div>
+      </div>
+      <div class="mobile-group">
+        <a href="#careers" class="mobile-group-title">人才招募 Careers</a>
+        <div class="mobile-sublinks">
+          <span>加入豐順</span><span>工作環境</span><span>員工福利</span><span>校園徵才</span>
+        </div>
+      </div>
+      <div class="mobile-group">
+        <a href="#newsroom" class="mobile-group-title">新聞中心 Newsroom</a>
+        <div class="mobile-sublinks">
+          <span>最新消息</span><span>媒體報導</span><span>得獎紀錄</span><span>活動辦理</span>
+        </div>
+      </div>
+      <div class="mobile-group" style="border-bottom:none;">
+        <a href="#exchange" class="mobile-group-title">工程交流天地 Exchange</a>
+        <div class="mobile-sublinks">
+          <span>產業觀點&amp;合作經驗</span><span>工程師經驗分享</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- 首頁 Home（對齊 PPT 主視覺） -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">UNDERGROUND INFRASTRUCTURE · SHIELD &amp; PIPE JACKING</div>
+          <h1>
+            深耕地下工程四十年<br />
+            支撐城市基礎建設的力量
+          </h1>
+          <div class="hero-sub-en">BUILDING THE INFRASTRUCTURE BELOW THE CITY</div>
+          <p>
+            以專業技術與堅實品質，打造安全、永續、共榮的未來。涵蓋潛盾工法、推進工法、捷運、水利、台電輸電管涵、下水道用戶接管與海內外重大工程。
+          </p>
+          <div class="btn-group">
+            <a href="#projects" class="btn-gold">探索工程實績 ＞</a>
+            <a href="#about" class="btn-outline-light">了解豐順 ＞</a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <img
+            src="assets/穹頂下的隧道掘進機.png"
+            alt="隧道掘進機施工示意"
+            class="hero-preview-img"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-preview-caption">
+            <strong>核心施工實力：</strong>同時具備長距離曲線推進、土壓平衡式與泥水加壓式潛盾工法、高水壓、卵礫石層與岩盤地層施工實績。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PPT 四大指標列 -->
+    <div class="kpi-strip">
+      <div class="container kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">40+</div>
+          <div class="kpi-title">年工程經驗</div>
+          <div class="kpi-desc">民國 73 年創立，深耕地下工程領域</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">24,000+ m</div>
+          <div class="kpi-title">潛盾施工總長度</div>
+          <div class="kpi-desc">潛盾完成長度 23,671 公尺＋推進逾 6,900 公尺</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">17+ 標案</div>
+          <div class="kpi-title">完成標段</div>
+          <div class="kpi-desc">ψ1500mm～ψ6100mm 潛盾洞道與大型公共工程</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">海內外工程</div>
+          <div class="kpi-title">台灣・中國・海外專案</div>
+          <div class="kpi-desc">累積跨區域地下隧道與管線推進實績</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 關於豐順 About -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>關於豐順<span class="sec-en">ABOUT</span></h2>
+          </div>
+          <div class="sec-sub">公司簡介・發展沿革・經營理念・組織架構・海外工程經驗・品質與認證</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="about">
+          <button class="tab-btn active" type="button" data-val="intro">公司簡介</button>
+          <button class="tab-btn" type="button" data-val="history">發展沿革</button>
+          <button class="tab-btn" type="button" data-val="philosophy">經營理念</button>
+          <button class="tab-btn" type="button" data-val="org">組織架構</button>
+          <button class="tab-btn" type="button" data-val="overseas">海外工程經驗</button>
+          <button class="tab-btn" type="button" data-val="cert">品質與認證</button>
+        </div>
+
+        <div class="panel-box" id="aboutPanel"></div>
+      </div>
+    </section>
+
+    <!-- 2. 專業領域 Professional -->
+    <section id="professional">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>專業領域<span class="sec-en">PROFESSIONAL</span></h2>
+          </div>
+          <div class="sec-sub">潛盾工法介紹・推進工法介紹・用戶接管・設備維修保養</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="prof">
+          <button class="tab-btn active" type="button" data-val="shield">潛盾工法介紹</button>
+          <button class="tab-btn" type="button" data-val="jacking">推進工法介紹</button>
+          <button class="tab-btn" type="button" data-val="connection">用戶接管</button>
+          <button class="tab-btn" type="button" data-val="maintenance">設備維修保養</button>
+        </div>
+
+        <div class="panel-box" id="profPanel"></div>
+      </div>
+    </section>
+
+    <!-- 3. 工程實績 Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>工程實績<span class="sec-en">PROJECTS</span></h2>
+          </div>
+          <div class="sec-sub">捷運工程・水利工程・台電工程・下水道工程・海外工程（點擊任一計畫檢視 7 項內頁）</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="proj">
+          <button class="tab-btn active" type="button" data-val="all">全部工程實績</button>
+          <button class="tab-btn" type="button" data-val="mrt">捷運工程</button>
+          <button class="tab-btn" type="button" data-val="water">水利工程</button>
+          <button class="tab-btn" type="button" data-val="taipower">台電工程</button>
+          <button class="tab-btn" type="button" data-val="sewer">下水道工程</button>
+          <button class="tab-btn" type="button" data-val="overseas">海外工程</button>
+        </div>
+
+        <div class="cards-3" id="projectCards"></div>
+      </div>
+    </section>
+
+    <!-- 4. 企業實踐 -->
+    <section id="practice">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>企業實踐<span class="sec-en">CORPORATE PRACTICE</span></h2>
+          </div>
+          <div class="sec-sub">CSR・ESG / SDGs・環境永續・品質管理・社會共融・職業安全衛生・敦親睦鄰・教育訓練</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="prac">
+          <button class="tab-btn active" type="button" data-val="csr">CSR 企業永續經營</button>
+          <button class="tab-btn" type="button" data-val="esg">ESG 永續、SDGs</button>
+          <button class="tab-btn" type="button" data-val="env">環境永續</button>
+          <button class="tab-btn" type="button" data-val="qa">品質管理</button>
+          <button class="tab-btn" type="button" data-val="social">社會共融</button>
+          <button class="tab-btn" type="button" data-val="osh">職業安全衛生</button>
+          <button class="tab-btn" type="button" data-val="neighbor">敦親睦鄰</button>
+          <button class="tab-btn" type="button" data-val="training">教育訓練</button>
+        </div>
+
+        <div class="panel-box" id="pracPanel"></div>
+      </div>
+    </section>
+
+    <!-- 5. 人才招募 Careers -->
+    <section id="careers">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>人才招募<span class="sec-en">CAREERS</span></h2>
+          </div>
+          <div class="sec-sub">加入豐順・工作環境・員工福利・校園徵才</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="career">
+          <button class="tab-btn active" type="button" data-val="join">加入豐順</button>
+          <button class="tab-btn" type="button" data-val="env">工作環境</button>
+          <button class="tab-btn" type="button" data-val="benefit">員工福利</button>
+          <button class="tab-btn" type="button" data-val="campus">校園徵才</button>
+        </div>
+
+        <div class="panel-box" id="careerPanel"></div>
+      </div>
+    </section>
+
+    <!-- 6. 新聞中心 Newsroom -->
+    <section id="newsroom">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>新聞中心<span class="sec-en">NEWSROOM</span></h2>
+          </div>
+          <div class="sec-sub">最新消息・媒體報導・得獎紀錄・活動辦理</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="news">
+          <button class="tab-btn active" type="button" data-val="all">全部動態</button>
+          <button class="tab-btn" type="button" data-val="latest">最新消息</button>
+          <button class="tab-btn" type="button" data-val="media">媒體報導</button>
+          <button class="tab-btn" type="button" data-val="awards">得獎紀錄</button>
+          <button class="tab-btn" type="button" data-val="events">活動辦理</button>
+        </div>
+
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- 7. 工程交流天地 Exchange -->
+    <section id="exchange">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <h2>工程交流天地<span class="sec-en">EXCHANGE</span></h2>
+          </div>
+          <div class="sec-sub">產業觀點&amp;合作經驗・工程師經驗分享</div>
+        </div>
+
+        <div class="tab-bar" data-tab-group="exch">
+          <button class="tab-btn active" type="button" data-val="industry">產業觀點&amp;合作經驗</button>
+          <button class="tab-btn" type="button" data-val="engineer">工程師經驗分享</button>
+        </div>
+
+        <div class="panel-box" id="exchPanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 各計畫內頁 Modal（7大標準模組） -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="card-tag" id="modalCat">工程類別</span>
+          <h3 id="modalTitle" style="font-size:1.22rem; color:var(--bg-navy);">計畫名稱</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" type="button">關閉 ✕</button>
+      </div>
+
+      <div class="subpage-tabs" id="modalSubTabs">
+        <button class="subpage-tab active" type="button" data-sub="intro">工程介紹</button>
+        <button class="subpage-tab" type="button" data-sub="tech">技術亮點</button>
+        <button class="subpage-tab" type="button" data-sub="photos">施工照(影)片</button>
+        <button class="subpage-tab" type="button" data-sub="aerial">空拍影片</button>
+        <button class="subpage-tab" type="button" data-sub="bim">BIM／施工圖</button>
+        <button class="subpage-tab" type="button" data-sub="vr">VR／3D 展示</button>
+        <button class="subpage-tab" type="button" data-sub="result">完工成果</button>
+      </div>
+
+      <div class="subpage-content" id="modalSubContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>豐順營造股份有限公司</h4>
+          <p>甲級綜合營造廠（資本額新台幣 152,000,000 元），深耕潛盾隧道、推進工法、捷運、水利、台電、下水道及海外工程。</p>
+        </div>
+        <div>
+          <h4>關於豐順 &amp; 專業領域</h4>
+          <p>公司簡介・發展沿革・經營理念・組織架構・海外工程經驗・品質與認證・潛盾工法・推進工法・用戶接管・設備維修保養</p>
+        </div>
+        <div>
+          <h4>工程實績 &amp; 企業實踐</h4>
+          <p>捷運・水利・台電・下水道・海外工程（含 7 項計畫內頁）・CSR・ESG/SDGs・環境永續・品質管理・社會共融・職業安全衛生・敦親睦鄰・教育訓練</p>
+        </div>
+        <div>
+          <h4>人才招募・新聞・交流</h4>
+          <p>加入豐順・工作環境・員工福利・校園徵才・最新消息・媒體報導・得獎紀錄・活動辦理・產業觀點&amp;合作經驗・工程師經驗分享</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 FENG SHUN CONSTRUCTION CO., LTD. All Rights Reserved.</div>
+        <div>隱私權保護政策・網站使用條款・資訊安全政策</div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#home" class="page-top" aria-label="回到頂部">TOP</a>
+
+  <script>
+    const aboutData = {
+      intro: {
+        title: "公司簡介",
+        body: "豐順營造股份有限公司創立於民國 73 年 12 月，為甲級綜合營造廠（資本額新台幣 152,000,000 元）。自民國 74 年起即秉持專精施工技術之研發與改良及培養優秀專業技術人才，積極參與國內公共工程。",
+        bullets: [
+          "潛盾工程：自民國 77 年起參與潛盾工程施工（如台北市政府衛工處-北市放流幹管工程第三、四標），至今包含高雄捷運隧道工程已完成管徑 ψ1500mm～ψ6100mm 潛盾洞道共 17 標案，合計完成長度 23,671 公尺。",
+          "推進工程：自民國 94 年起與日本 ALPHA 公司技術合作參與長距離曲線推進（如台電南施處-嘉義～仁愛 161kv 地下電纜線管路工程中山路段），已完成管徑 ψ700mm～ψ2400mm 推進工程超過 6,900 公尺。"
+        ]
+      },
+      history: {
+        title: "發展沿革",
+        body: "民國 73 年 12 月創立後，歷經校舍與廠房工程、衛生下水道與電力管線工程，並於民國 77 年跨入潛盾工法、民國 94 年導入長距離曲線推進技術。",
+        bullets: [
+          "先後與日本森本組、前田製作所及日本 ALPHA 等公司技術合作。",
+          "派遣技術人員赴日接受專業訓練，引進新工法、新觀念與施工機具，並結合本土市場與地質條件研發適用施工技藝。"
+        ]
+      },
+      philosophy: {
+        title: "經營理念",
+        body: "以「安全第一、品質至上、誠信履約、技術創新」為核心，兼顧施工安全、工程品質、環境保護與團隊培育，打造永續發展的工程企業。",
+        bullets: [
+          "將工程品質、安全衛生與環境保護視為經營理念重要一環，以嚴謹態度面對每一項作業。",
+          "重視員工尊重與參與，讓現場人員在安全、安心的工作崗位發揮專業。"
+        ]
+      },
+      org: {
+        title: "組織架構",
+        body: "以總公司統籌工程管理、品管、職安與行政財務，並於台灣各地及基地配置分支與機修設施，支援各工區施工運作。",
+        bullets: [
+          "分支據點：高雄分公司。",
+          "機修與料場：新屋機械廠、新屋料場（A 區 2,463㎡ / 745.1 坪、B 區 2,769㎡ / 837.6 坪、D 區 760㎡ / 229.9 坪、機械維修廠 961.09㎡ / 291.7 坪及 2F 辦公室）、新屋機修場。"
+        ]
+      },
+      overseas: {
+        title: "海外工程經驗",
+        body: "累積跨區域地下潛盾與推進工程實績，包含西氣東輸工程江南京三江口盾構法隧道工程等大型專案，展現跨地層、高水壓與複雜環境的施工能力。"
+      },
+      cert: {
+        title: "品質與認證",
+        body: "持續精進三級品管、職業安全衛生自主管理與環境保護措施，曾獲行政院公共工程委員會「品質特優工程」及台北市政府優良廠商與工安管理績優肯定。"
+      }
+    };
+
+    const profData = {
+      shield: {
+        title: "潛盾工法介紹",
+        body: "潛盾機為鋼製筒狀密閉式施工機具，鋼殼可在隧道掘進時承受並平衡開挖面地下水壓與土壓，利用切削刀盤及土倉切削土體前進並記錄出土量，確保開挖面穩定。依地質與地下水位分為「土壓平衡式工法」與「泥水加壓式工法」。",
+        bullets: [
+          "施工流程：工作井開挖（含地盤改良）→ 準備工作（坑上／坑下作業）→ 潛盾機組立及破鏡（鏡面試水）→ 初期掘進（背填灌漿）→ 設備轉換 → 正式掘進（背填灌漿）→ 出坑解體（鏡面試水）→ 直井人孔 → 附屬機電 → 竣工。",
+          "出渣與泥砂處理：包含輸送皮帶出土、排泥管出土、泥水加壓排泥設備與泥水加壓泥砂處理設施。"
+        ]
+      },
+      jacking: {
+        title: "推進工法介紹",
+        body: "預先開立發進及到達工作井，於預定埋設管線深度施工，由發進井構築反力牆、架設千斤頂，將推進管頂進並運出工作井土渣；亦涵蓋泥濃式推進工程（標準型掘進機適用於粘土、砂、砂礫及軟岩 <10MPa；破碎型掘進機適用於巨礫混砂礫層及軟岩～中硬岩層 10MPa～150MPa）。",
+        bullets: [
+          "推進作業流程：工作井完成（含工作井沉設）→ 定線測量 → 推進設備安裝 → 鏡面框 → 先導管／泥水加壓推進施工 → RCP 連接推進出土（管材安裝、推進施工）→ 鏡面框安裝出坑、完成 → 機具設備撤離 → 人孔施築。",
+          "泥濃式設備：泥水注入設備、吸泥排土設備、管內真空排泥管、坑外中間槽・儲存槽。"
+        ]
+      },
+      connection: {
+        title: "用戶接管",
+        body: "用戶排水設備施工以重力排放方式，由污水下水道系統埋設管線至用戶端出水口配管連接，並廢除化糞池將用戶糞管直接導入污水下水道系統。",
+        bullets: [
+          "成效：達成污水系統與雨水系統分流，大幅提升生活環境與衛生品質。",
+          "施工歷程：涵蓋後巷施工前現況、施工中道路與管線埋設及施工後整潔環境復舊。"
+        ]
+      },
+      maintenance: {
+        title: "設備維修保養",
+        body: "依託新屋機械廠、新屋機修場與新屋料場能量，進行潛盾機、推進機、千斤頂、泥水／吸泥設備與門型吊車之檢修、切刃檢視與出廠前整備，確保工區施工連續性。"
+      }
+    };
+
+    const pracData = {
+      csr: { title: "CSR 企業永續經營", body: "將工程履約、職安衛管理、環境保護與人才培育納入企業永續經營方針，穩健創造社會與產業價值。" },
+      esg: { title: "ESG 永續、SDGs", body: "透過污水下水道分流、地下輸電與水利管線建設及施工減廢，支持永續城市與基礎設施韌性目標。" },
+      env: { title: "環境永續", body: "重視施工環境保護，落實出渣運棄與泥砂處理、揚塵與噪音控制及周邊環境維護。" },
+      qa: { title: "品質管理", body: "建立各項工程品質管理標準與自主檢查制度，曾獲行政院公共工程委員會品質特優獎肯定。" },
+      social: { title: "社會共融", body: "落實敦親睦鄰與社區溝通，改善都市巷弄與水環境，促進工程與社區共存共榮。" },
+      osh: { title: "職業安全衛生", body: "推動「安全第一、品質優先、零災害、大家一起來」，落實勞工安全衛生自主管理與高風險作業防護，曾獲台北市政府工安管理績優肯定。" },
+      neighbor: { title: "敦親睦鄰", body: "於施工期間妥善規劃交維與施工動線，降低對周邊住戶與道路通行的影響。" },
+      training: { title: "教育訓練", body: "派遣技術人員進修並辦理內部技術與安全訓練，培育具備潛盾、推進與現場管理能力的專業團隊。" }
+    };
+
+    const careerData = {
+      join: { title: "加入豐順", body: "歡迎土木、營建、機電、工安與品管人才加入豐順營造，參與捷運、台電、水利與下水道等重大工程。" },
+      env: { title: "工作環境", body: "重視安全規範與團隊協作，並設有新屋機械廠／機修場與高雄分公司等多元工作場域。" },
+      benefit: { title: "員工福利", body: "重視員工照顧與專業發展，提供完善制度與進修訓練機會，讓同仁安心發揮專長。" },
+      campus: { title: "校園徵才", body: "持續吸納工程科系新血，透過實務歷練與前輩帶領，協助新進工程師快速成長。" }
+    };
+
+    const exchData = {
+      industry: { title: "產業觀點 & 合作經驗", body: "分享與國內外技術夥伴協作、複雜地層潛盾與推進施工整合，以及公共工程跨單位協調經驗。" },
+      engineer: { title: "工程師經驗分享", body: "收錄現場工程師在遭遇卵礫石、流木、舊河道礫石層或既設基樁／鋼鈑樁障礙時的掘進、刀盤檢修與障礙排除實務心得。" }
+    };
+
+    const projectsData = [
+      {
+        id: "proj-china-yangtze",
+        cat: "overseas",
+        catLabel: "海外工程",
+        title: "大陸—中國｜西氣東輸長江南京三江口盾構法隧道工程",
+        summary: "外徑 4.40m、完成口徑 3.80m、隧道全長 1996m，水底穿越長江，最大深度約 60m、最小覆土埋深約 8.3m，坡度 -6.0% 與 +5.5%。",
+        subpages: {
+          intro: "西氣東輸工程為國家重點工程，長江南京三江口盾構法隧道為中國首次以盾構隧道方式穿越長江，隧道外徑 4.40m、完成口徑 3.80m、全長 1996m，最大深度約 60m，最小覆土埋深約 8.3m。",
+          tech: "（一）水底穿越水壓變化大；（二）埋深變化大；（三）穿越粉細砂層、卵礫石層（約 301m）、風化鈣質砂岩；（四）江底卵礫石層泥水加壓易塞管與高水壓出水；（五）隧道坡度 -6.0% 與 +5.5%；（六）兩次穿越長江大堤需控制地層下陷或隆起。",
+          photos: "涵蓋穿越滾滾長江、泥水加壓盾構機頭、工區與發進工區全景、發進／到達沉箱直井（15m×7.5m，深 15.2m／21.7m）、吊放組立、假組立、設備轉換、潛盾掘進、泥水出渣及潛盾出坑解體等施工照。",
+          aerial: "可置入長江大堤、發進／到達工作井與沿線工區空拍影片。",
+          bim: "包含長江南京三江口穿越剖面圖、南岸發進井至北岸到達井縱剖面與地層配置圖說。",
+          vr: "可展示水底盾構隧道與工作井結構 3D 展示。",
+          result: "順利完成穿越長江隧道貫通與出坑解體作業，累積高水壓與卵礫石層盾構施工實績。"
+        }
+      },
+      {
+        id: "proj-kaohsiung-co4",
+        cat: "mrt",
+        catLabel: "捷運工程",
+        title: "高雄捷運 CO4 標潛盾隧道工程",
+        summary: "三部潛盾機、四座出發與到達井、八掘進段；潛盾洞道外徑 6.10m、完成內徑 5.60m、全長 4760m，含堆疊隧道與穿越障礙施工。",
+        subpages: {
+          intro: "高雄捷運 CO4 標配置三部潛盾機、四座出發與到達井、八掘進段，潛盾洞道外徑 6.10m、完成內徑 5.60m、全長 4760m。",
+          tech: "涵蓋鏡面試水與破鏡、潛盾機組裝試車、設備轉換、正式掘進、高水壓／一般到達出坑、鏡面柔性接頭組裝、步道仰拱、聯絡通道、集水井、堆疊隧道剖面（堆疊／交錯／水平配置）、既有隧道內支撐替換（先行隧道 50m 約 42 環、21 環拆除替換）及穿越 LU017 洞道與鄰近建物保護（二次注入灌漿、阻截樁）。",
+          photos: "涵蓋門型吊車／注泥背填／污水處理組立、鏡面破除、潛盾機前／中／後胴及螺旋運碴機組立、初期掘進、設備轉換、正式掘進、到達盲蓋與柔性接頭、步道仰拱、聯絡通道、集水井與環形內支撐試組裝照片。",
+          aerial: "可置入潛盾發進工區、站體全景與跨越道路／橋梁工區空拍影像。",
+          bim: "包含堆疊隧道剖面示意圖、內支撐替換示意圖、大東橋與 LU017（DN）環片位置平面圖、縱／橫剖面圖及鄰近建物保護圖說。",
+          vr: "可呈現雙線隧道、聯絡通道與內支撐替換 3D 空間展示。",
+          result: "完成全長 4760m 潛盾洞道、聯絡通道、集水井與柔性接頭等結構施工。"
+        }
+      },
+      {
+        id: "proj-taipower-lungmen",
+        cat: "taipower",
+        catLabel: "台電工程",
+        title: "台電核二汐止｜ψ5500mm 全長 669m 潛盾洞道工程",
+        summary: "台灣同時擁有長距離曲線推管與潛盾工法、土壓平衡式與泥水加壓式工法及高水壓、卵礫石、岩盤地層施工實績；#1 發進井連續壁（10.7m×27.6m，深 22.0m）斜向 7 度發進。",
+        subpages: {
+          intro: "施作 ψ5500mm 全長 669m 潛盾洞道；#1 發進工作井採連續壁（寬度 10.7m×27.6m、深度 22.0m），#2 到達井用地為山坡地（除降挖約 10m 並施築邊坡擋土措施與基樁，開挖深 32.2m）。",
+          tech: "潛盾機由短向採 7 度斜向發進以閃避原擋土基樁群；克服工區腹地狹小與坑內空間限制，進行鑽掘安山岩層處理（人工隨挖、切刃檢視）與地盤改良、地錨、擋土基樁支撐。",
+          photos: "涵蓋工區整體配置、#2 到達井邊坡降挖與基樁施作、潛盾機組立、發進鏡面膠圈安裝、75kw 真空吸泥設備與土渣臨時架、安山岩層處理、出坑吊離、洞道隔版與#1 豎井結構等施工照。",
+          aerial: "可置入山坡地到達井、連續壁發進井與周邊場地空拍影片。",
+          bim: "包含工區整體配置圖、到達井施工流程與剖面圖（含擋土壁、地錨、擋土基樁、地盤改良、ψ5500mm 潛盾洞道）。",
+          vr: "可展示山坡地豎井、斜向發進與安山岩洞道結構 3D 展示。",
+          result: "完成 ψ5500mm 全長 669m 潛盾洞道、洞道隔版與豎井結構工程。"
+        }
+      },
+      {
+        id: "proj-chiayi-renai",
+        cat: "taipower",
+        catLabel: "台電工程",
+        title: "嘉義～仁愛 161KV 地下電纜腺管路工程",
+        summary: "管線內徑 ψ1800mm、推進長度 276.0m、曲線半徑 R=38m，地質條件為棕灰色卵礫石層。",
+        subpages: {
+          intro: "台電南施處嘉義～仁愛 161KV 地下電纜腺管路工程，管線內徑 ψ1800mm、推進長度 276.0m、曲線半徑 R=38m，穿越棕灰色卵礫石層。",
+          tech: "執行 ψ1800mm 推進機投入與組立、鏡面破除、長距離泥濃式掘進（直線段與轉彎段）、卵礫石出渣、遭遇流木排出處置、管內氧氣及有害氣體量測與到達井鋼鈑樁／地盤改良保護。",
+          photos: "涵蓋發進端工區全景、發進工作井、ψ1800mm 推進機投入與組立、鏡面破除、長距離泥濃式掘進操控、卵礫石人工出渣與吊離、真空吸泥設備、流木排出、氣體量測與推進測量照片。",
+          aerial: "可置入道路沿線發進井與到達井工區空拍影像。",
+          bim: "包含管線平面圖（發進井至到達井、R=38m、L=276m）及到達井施工平面／剖面圖（9m 鋼鈑樁、地盤改良、棕灰色卵礫石層）。",
+          vr: "可展示 R=38m 曲線推進段與到達井交會空間 3D 檢視。",
+          result: "完成 ψ1800mm、276.0m 地下電纜管路推進與到達井結構施工。"
+        }
+      },
+      {
+        id: "proj-beitou-dadu",
+        cat: "sewer",
+        catLabel: "下水道工程",
+        title: "北投區大度路次幹管統包工程",
+        summary: "涵蓋 ψ1350mm 推進機（全長 3090m 分段）與 ψ1000mm（全長 1230m 分段）及短管推進，並完成穿越基樁群與鋼鈑樁障礙處理。",
+        subpages: {
+          intro: "北投區大度路次幹管統包工程，包含 ψ1350mm 推進管線（全長 3090m，A1～A6 分段）、ψ1000mm（B1～B3，全長 1230m）及 ψ300～ψ700mm 短管推進。",
+          tech: "狀況一穿越貴子坑溪旁兩旁基樁群障礙點（緩慢掘進約 3 工作天穿越）；狀況二穿越台北捷運北投線前車行地下道旁鋼鈑樁障礙點（緩慢掘進約 10 工作天穿越）。",
+          photos: "涵蓋 ψ1350mm 推進機、鏡面假隧道、發進台反力牆、前／後胴投入、千斤頂與真空壓力操控、曲線轉彎測量、注泥材注入、到達出坑及基樁／鋼鈑樁障礙排出物照片。",
+          aerial: "可置入大度路沿線、貴子坑溪與捷運路線旁推進工區空拍影像。",
+          bim: "包含管線平面配置圖與基樁群、鋼鈑樁障礙位置標示圖說。",
+          vr: "可展示推進管線與既有地下障礙物空間關係 3D 展示。",
+          result: "順利克服基樁群與鋼鈑樁障礙，完成次幹管推進與人孔構築。"
+        }
+      },
+      {
+        id: "proj-zhongli-zili",
+        cat: "taipower",
+        catLabel: "台電工程",
+        title: "中壢～自立 161KV 線地下管路工程",
+        summary: "管線內徑 ψ2400mm、推進長度 276.0m、曲線半徑 R=40～100m、棕灰色卵礫石層；#3-1～#3-2 段遭遇舊河道高礫石層（礫比達 90%）。",
+        subpages: {
+          intro: "中壢～自立 161KV 線地下管路工程，管線內徑 ψ2400mm、推進長度 276.0m、曲線半徑 R=40～100m，地質條件為棕灰色卵礫石層（含 #3-1、#3-2 等工作井區段）。",
+          tech: "推進至 294M 疑因穿越未知舊河道，地層含礫比高達 90%、粒徑巨大且硬度高，進行機頭切刀刀盤本體、刀盤外周、滾輪及攪拌棒大幅度整修並更換，共計進行 70 工作日整修完善後推進施工。",
+          photos: "涵蓋沉箱刃口與內模／鋼筋綁紮、工作井下沉、鏡面框與反力牆、坑上加泥材拌合、前／後胴推入、千斤頂與真空壓力操控、中押推進、ψ2400mm 曲線方位測量、推進機吊出、洞道架組立及刀盤攪拌棒／滾輪磨損與切刃更換照片。",
+          aerial: "可置入中園路、自強四路、南園二路與東園路沿線推進工區空拍影像。",
+          bim: "包含管線平面配置圖（L1=457m、L2=179m、L3=83m、R=50m 等）及 #3-1～#3-2 舊河道高礫石段位置圖說。",
+          vr: "可展示 ψ2400mm 曲線推進段與洞道內部結構 3D 檢視。",
+          result: "完成高礫石層刀盤整修更換與管線推進，確保 161KV 地下管路施工品質。"
+        }
+      }
+    ];
+
+    const newsData = [
+      {
+        date: "2026.05.28",
+        cat: "latest",
+        catLabel: "最新消息",
+        title: "公司網頁重製—選單架構與風格概念說明（115.05.28版）",
+        detail: "完整規劃首頁、關於豐順、專業領域、工程實績（含各計畫7項內頁）、企業實踐、人才招募、新聞中心與工程交流天地架構，並提出 A／B／C 三種風格概念。"
+      },
+      {
+        date: "1997.12.01",
+        cat: "awards",
+        catLabel: "得獎紀錄",
+        title: "環東＜天母＞快速道路第一期工程代辦大彎金泰段污水下水道乙幹管工程榮獲品質特優獎",
+        detail: "民國 86 年 5 月 15 日經台北市政府公共工程督導小組評鑑為優等，同年 12 月 1 日由行政院公共工程委員會評鑑為品質特優工程（全國取兩工程），並獲頒特優獎。"
+      },
+      {
+        date: "1998.10.26",
+        cat: "awards",
+        catLabel: "得獎紀錄",
+        title: "榮獲台北市政府頒發勞工安全衛生自主管理績優特優表揚及優良廠商獎項",
+        detail: "本公司經台北市政府機關評為施工優良廠商，並獲頒八十七年度勞工安全衛生自主管理績效優良特優表揚與市政府獎狀。"
+      },
+      {
+        date: "1997.04.01",
+        cat: "media",
+        catLabel: "媒體報導",
+        title: "1997 年世界非開挖協會在台召開第 15 屆年會指定觀摩工地之一",
+        detail: "本公司承攬之環東＜天母＞快速道路第一期工程代辦大彎金泰段污水下水道乙幹管工程獲大會指定為觀摩工地，獲 15 個國家地區專家學者讚賞。"
+      }
+    ];
+
+    function bindTabs(group, dataObj, panelId) {
+      const bar = document.querySelector(`.tab-bar[data-tab-group="${group}"]`);
+      const panel = document.getElementById(panelId);
+      if (!bar || !panel) return;
+
+      function render(key) {
+        const item = dataObj[key];
+        if (!item) return;
+        const listHtml = item.bullets
+          ? `<ul class="detail-list">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+          : '';
+        panel.innerHTML = `<h3>${item.title}</h3><p>${item.body}</p>${listHtml}`;
+        bar.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === key);
+        });
+      }
+
+      bar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => render(btn.dataset.val));
+      });
+
+      render(Object.keys(dataObj)[0]);
+      return render;
+    }
+
+    const renderAbout = bindTabs('about', aboutData, 'aboutPanel');
+    const renderProf = bindTabs('prof', profData, 'profPanel');
+    const renderPrac = bindTabs('prac', pracData, 'pracPanel');
+    const renderCareer = bindTabs('career', careerData, 'careerPanel');
+    const renderExch = bindTabs('exch', exchData, 'exchPanel');
+
+    // Projects & 7-Tab Modal
+    const projectCardsEl = document.getElementById('projectCards');
+    const projTabBar = document.querySelector('.tab-bar[data-tab-group="proj"]');
+    const projectModal = document.getElementById('projectModal');
+    const modalCat = document.getElementById('modalCat');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubTabs = document.getElementById('modalSubTabs');
+    const modalSubContent = document.getElementById('modalSubContent');
+    let activeProject = null;
+
+    function renderProjects(filter = 'all') {
+      projTabBar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === filter);
+      });
+      const list = filter === 'all' ? projectsData : projectsData.filter(p => p.cat === filter);
+      projectCardsEl.innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <span class="card-tag">${p.catLabel}</span>
+            <h3>${p.title}</h3>
+            <p>${p.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span>7 項計畫內頁模組</span>
+            <button class="detail-trigger" type="button" data-id="${p.id}">進入計畫內頁</button>
+          </div>
+        </article>
+      `).join('');
+
+      projectCardsEl.querySelectorAll('.detail-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.id));
+      });
+    }
+
+    function openProjectModal(id) {
+      activeProject = projectsData.find(p => p.id === id);
+      if (!activeProject) return;
+      modalCat.textContent = activeProject.catLabel;
+      modalTitle.textContent = activeProject.title;
+      setSubTab('intro');
+      projectModal.classList.add('open');
+    }
+
+    function setSubTab(sub) {
+      if (!activeProject) return;
+      modalSubTabs.querySelectorAll('.subpage-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sub === sub);
+      });
+      modalSubContent.innerHTML = `<p style="line-height:1.85;">${activeProject.subpages[sub]}</p>`;
+    }
+
+    modalSubTabs.querySelectorAll('.subpage-tab').forEach(btn => {
+      btn.addEventListener('click', () => setSubTab(btn.dataset.sub));
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      projectModal.classList.remove('open');
+    });
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) projectModal.classList.remove('open');
+    });
+
+    projTabBar.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderProjects(btn.dataset.val));
+    });
+
+    renderProjects('all');
+
+    // Newsroom
+    const newsListEl = document.getElementById('newsList');
+    const newsTabBar = document.querySelector('.tab-bar[data-tab-group="news"]');
+
+    function renderNews(filter = 'all') {
+      newsTabBar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === filter);
+      });
+      const list = filter === 'all' ? newsData : newsData.filter(n => n.cat === filter);
+      newsListEl.innerHTML = list.map((n, idx) => `
+        <div class="news-row">
+          <span class="news-date">${n.date}</span>
+          <span class="news-cat">${n.catLabel}</span>
+          <span class="news-title">${n.title}</span>
+          <button class="news-toggle" type="button" data-idx="${idx}">READ MORE</button>
+          <div class="news-body" id="nb_${idx}">${n.detail}</div>
+        </div>
+      `).join('');
+
+      newsListEl.querySelectorAll('.news-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById(`nb_${btn.dataset.idx}`);
+          const opened = body.classList.toggle('open');
+          btn.textContent = opened ? 'CLOSE' : 'READ MORE';
+        });
+      });
+    }
+
+    newsTabBar.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderNews(btn.dataset.val));
+    });
+
+    renderNews('all');
+
+    // Dropdown direct tab jump
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', () => {
+        const g = link.dataset.jump;
+        const v = link.dataset.val;
+        if (g === 'about') renderAbout(v);
+        if (g === 'prof') renderProf(v);
+        if (g === 'proj') renderProjects(v);
+        if (g === 'prac') renderPrac(v);
+        if (g === 'career') renderCareer(v);
+        if (g === 'news') renderNews(v);
+        if (g === 'exch') renderExch(v);
+      });
+    });
+
+    // Style Switcher (A / B / C)
+    document.querySelectorAll('.style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('theme-a', 'theme-b', 'theme-c');
+        document.body.classList.add(btn.dataset.theme);
+        document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

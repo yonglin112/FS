@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>豐順營造股份有限公司 | FENG SHUN CONSTRUCTION CO., LTD.</title>
+
+  <!-- Google Fonts: 襯線標題 (Noto Serif TC) + 現代無襯線內文 (Noto Sans TC / Inter) + 工程數據等寬字 (JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1B3654',      // 深海工程藍
+            brass: '#C5A059',     // 視覺點綴色：霧金／黃銅工藝色
+            sage: '#6F9987',      // 輔助平衡色：鼠尾草永續綠
+            charcoal: '#E2E8F0',  // 深色模式內文標準色：柔霧銀白
+            paper: '#0D131A',     // 深色背景基底色：深海曜石黑
+            paperAlt: '#141D27',  // 深色次級區塊色：深石板藍灰
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0D131A;
+      color: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #0D131A;
+      color: #E2E8F0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .architectural-grid {
+      background-image:
+        linear-gradient(to right, rgba(197, 160, 89, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .view-fade-in {
+      animation: subtleReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes subtleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #C5A059;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: #C5A059;
+      font-weight: 600;
+    }
+
+    /* 側邊垂直錨點導覽 */
+    .side-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: #E2E8F0;
+      background: rgba(13, 19, 26, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 7px;
+      border-radius: 4px;
+    }
+
+    @media (min-width: 1280px) {
+      .side-rail {
+        display: flex;
+      }
+    }
+
+    .side-rail button {
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.22em;
+      opacity: 0.65;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .side-rail button:hover,
+    .side-rail button.active {
+      opacity: 1;
+      color: #C5A059;
+      font-weight: 600;
+    }
+
+    /* 全螢幕網站地圖 MENU 覆蓋層（對應照片 1-2） */
+    .mega-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 15, 21, 0.96);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .mega-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mega-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 6px 0;
+      font-size: 14px;
+      color: #CBD5E1;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mega-link:hover {
+      color: #C5A059;
+      transform: translateX(4px);
+    }
+
+    .craft-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .craft-card:hover {
+      transform: translateY(-3px);
+      border-color: #C5A059;
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .expertise-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-5px);
+      border-color: #C5A059;
+      background-color: #182330;
+    }
+
+    .expertise-card:hover .expertise-line {
+      width: 44px;
+      background-color: #C5A059;
+    }
+
+    .metric-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #C5A059, #e5c685);
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metrics-bar.in-view .metric-progress span {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
+
+  <!-- 主導覽列（整合照片 1 頂部選單與右上角 MENU ≡ 按鈕） -->
+  <header class="sticky top-0 z-40 w-full bg-[#0D131A]/92 backdrop-blur-md border-b border-white/10">
+    <div class="w-full px-5 sm:px-8 lg:px-14 xl:px-20 h-20 flex items-center justify-between gap-4">
+
+      <!-- 企業識別標誌 -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 sm:gap-3.5 text-left group focus:outline-none shrink-0" aria-label="豐順營造股份有限公司（點擊返回首頁）">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-500 group-hover:scale-[1.03]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" fill="#F5F4F0" stroke="#C5A059" stroke-width="3.5"/>
+          <path d="M60 4C37 4 17.5 17.8 9 37.5H32V16.5C40.2 11.2 49.8 8 60 8V4Z" fill="#1B3654"/>
+          <path d="M60 4C83 4 102.5 17.8 111 37.5H88V16.5C79.8 11.2 70.2 8 60 8V4Z" fill="#1B3654"/>
+          <path d="M60 116C37 116 17.5 102.2 9 82.5H32V103.5C40.2 108.8 49.8 112 60 112V116Z" fill="#1B3654"/>
+          <path d="M60 116C83 116 102.5 102.2 111 82.5H88V103.5C79.8 108.8 70.2 112 60 112V116Z" fill="#1B3654"/>
+          <line x1="6" y1="50" x2="26" y2="50" stroke="#1B3654" stroke-width="2.5"/>
+          <line x1="6" y1="68" x2="26" y2="68" stroke="#1B3654" stroke-width="2.5"/>
+          <line x1="94" y1="50" x2="114" y2="50" stroke="#1B3654" stroke-width="2.5"/>
+          <line x1="94" y1="68" x2="114" y2="68" stroke="#1B3654" stroke-width="2.5"/>
+          <path d="M35 28H73L70.5 41H67.5C67.5 35.5 64 32.5 57.5 32.5H48.5L44.5 52H52.5C58 52 60.5 49.5 62 44.5H65L61.5 62.5H58.5C59 57.5 57 55.5 51.5 55.5H43.8L39.2 78.5C38.4 82.5 39.5 84 44.5 84V87H25V84C29.5 84 31 82.5 31.8 78.5L39.8 38.5C40.6 34.5 39.5 33 35 33V28Z" fill="#1B3654"/>
+          <path d="M87.5 49.5C87.5 44.5 83.5 41.5 77.5 41.5C71.5 41.5 67.5 44.5 67.5 49C67.5 53.2 70.5 55.5 76.8 58.2C84.5 61.5 88.5 65.2 88.5 72.5C88.5 81.5 80.8 88 69.5 88C64.2 88 59.5 86.5 56.5 84.8L58.5 73.5H61.5C61.5 80.5 65.5 84.2 71.8 84.2C77.8 84.2 81.5 80.8 81.5 75.8C81.5 71.2 78.5 68.8 71.8 65.8C64.5 62.5 60.8 58.8 60.8 51.8C60.8 43.2 68 37.5 78.2 37.5C83 37.5 87.2 38.8 90.2 40.2L88.5 49.5H87.5Z" fill="#F5F4F0" stroke="#1B3654" stroke-width="2.2"/>
+        </svg>
+
+        <div>
+          <div class="text-base sm:text-lg lg:text-xl font-bold tracking-[0.14em] text-white leading-tight group-hover:text-brass transition-colors">
+            豐順營造股份有限公司
+          </div>
+          <div class="text-[9px] sm:text-[10px] font-mono tracking-[0.16em] text-slate-400 mt-0.5">
+            FENG SHUN CONSTRUCTION CO., LTD.
+          </div>
+        </div>
+      </button>
+
+      <!-- 桌面版導覽項目（對應照片 1 頂部選單架構） -->
+      <nav class="hidden xl:flex items-center space-x-6 text-[13.5px] font-medium text-slate-200 shrink-0" aria-label="主導覽選單">
+        <button onclick="navigateTo('home', 'uvp-metrics-section')" data-nav="uvp" class="nav-link py-2 whitespace-nowrap hover:text-brass">核心價值 UVP</button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-link py-2 whitespace-nowrap hover:text-brass">關於豐順</button>
+        <button onclick="navigateTo('about', 'services-section')" data-nav="expertise" class="nav-link py-2 whitespace-nowrap hover:text-brass">專業領域</button>
+        <button onclick="navigateTo('projects')" data-nav="projects" class="nav-link py-2 whitespace-nowrap hover:text-brass">工程實績</button>
+        <button onclick="navigateTo('esg', 'honors-section')" data-nav="honors" class="nav-link py-2 whitespace-nowrap hover:text-brass">我們的榮耀</button>
+        <button onclick="navigateTo('esg')" data-nav="esg" class="nav-link py-2 whitespace-nowrap hover:text-brass">企業實踐</button>
+        <button onclick="navigateTo('careers')" data-nav="careers" class="nav-link py-2 whitespace-nowrap hover:text-brass">人才招募</button>
+        <button onclick="navigateTo('news')" data-nav="news" class="nav-link py-2 whitespace-nowrap hover:text-brass">新聞中心</button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link py-2 whitespace-nowrap hover:text-brass">工程交流</button>
+      </nav>
+
+      <!-- 右側 MENU ≡ 按鈕（對應照片 1 紅框處設計） -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="openMegaMenuBtn"
+          onclick="openMegaMenu()"
+          class="inline-flex items-center gap-3 px-4 py-2.5 border border-white/30 bg-white/[0.03] hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.22em] transition-colors"
+          aria-label="開啟網站全覽選單"
+        >
+          <span>MENU</span>
+          <span class="flex flex-col gap-[3.5px] w-4" aria-hidden="true">
+            <span class="block h-[1.5px] w-full bg-current"></span>
+            <span class="block h-[1.5px] w-full bg-current"></span>
+            <span class="block h-[1.5px] w-full bg-current"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全螢幕網站地圖 MENU 覆蓋層（完全還原照片 2：image_81f1a4.png） -->
+  <div id="megaOverlay" class="mega-overlay" role="dialog" aria-modal="true" aria-label="豐順營造網站導覽總覽">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-7">
+      <!-- 覆蓋層頂部列：左側品牌 + 右側 CLOSE × -->
+      <div class="flex items-center justify-between pb-6 border-b border-white/15">
+        <div>
+          <div class="text-lg sm:text-xl font-bold tracking-[0.14em] text-white">豐順營造股份有限公司</div>
+          <div class="text-[11px] font-mono tracking-[0.22em] text-slate-400 mt-1">FENG SHUN CONSTRUCTION · SITE NAVIGATION</div>
+        </div>
+        <button
+          id="closeMegaMenuBtn"
+          onclick="closeMegaMenu()"
+          class="inline-flex items-center gap-2.5 px-4 py-2 border border-white/30 hover:border-brass hover:text-brass text-white text-xs font-mono tracking-[0.2em] transition-colors"
+        >
+          <span>CLOSE</span>
+          <span class="text-sm leading-none">×</span>
+        </button>
+      </div>
+
+      <!-- 四欄網站地圖架構（嚴格依照片 2 結構編排） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pt-12 pb-16">
+        <!-- 第 1 欄：關於豐順 ABOUT -->
+        <div>
+          <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+            關於豐順 ABOUT
+          </div>
+          <ul class="space-y-1.5">
+            <li><button onclick="megaNavigate('about')" class="mega-link">公司簡介</button></li>
+            <li><button onclick="megaNavigate('about', 'milestones-section')" class="mega-link">發展沿革</button></li>
+            <li><button onclick="megaNavigate('about', 'chairman-section')" class="mega-link">經營理念</button></li>
+            <li><button onclick="megaNavigate('about', 'org-section')" class="mega-link">組織架構</button></li>
+            <li><button onclick="megaNavigate('projects', null, 'overseas')" class="mega-link">海外工程經驗</button></li>
+            <li><button onclick="megaNavigate('esg', 'honors-section')" class="mega-link">品質與認證</button></li>
+          </ul>
+        </div>
+
+        <!-- 第 2 欄：專業領域 PROFESSIONAL + 工程實績 PROJECTS -->
+        <div class="space-y-9">
+          <div>
+            <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+              專業領域 PROFESSIONAL
+            </div>
+            <ul class="space-y-1.5">
+              <li><button onclick="megaNavigate('about', 'services-section')" class="mega-link">潛盾工程（土壓平衡／泥水加壓）</button></li>
+              <li><button onclick="megaNavigate('about', 'services-section')" class="mega-link">泥濃式推進工程</button></li>
+              <li><button onclick="megaNavigate('about', 'services-section')" class="mega-link">推進工程（長距離曲線）</button></li>
+              <li><button onclick="megaNavigate('about', 'services-section')" class="mega-link">用戶接管</button></li>
+              <li><button onclick="megaNavigate('about', 'tbm-plant-section')" class="mega-link">機械維修與整備</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+              工程實績 PROJECTS
+            </div>
+            <ul class="space-y-1.5">
+              <li><button onclick="megaNavigate('projects', null, 'power')" class="mega-link">電力洞道工程（台電）</button></li>
+              <li><button onclick="megaNavigate('projects', null, 'mrt')" class="mega-link">交通隧道工程（捷運）</button></li>
+              <li><button onclick="megaNavigate('projects', null, 'sewer')" class="mega-link">污水管線工程（下水道）</button></li>
+              <li><button onclick="megaNavigate('projects', null, 'water')" class="mega-link">自來水管線工程（水利）</button></li>
+              <li><button onclick="megaNavigate('projects', null, 'overseas')" class="mega-link">海外盾構工程</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 第 3 欄：我們的榮耀 & 企業實踐 -->
+        <div>
+          <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+            我們的榮耀 &amp; 企業實踐
+          </div>
+          <ul class="space-y-1.5">
+            <li><button onclick="megaNavigate('esg', 'honors-section')" class="mega-link">我們的榮耀總覽</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">CSR 企業永續經營</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">ESG 永續、SDGs</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">環境永續</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">品質管理</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">職業安全衛生</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">敦親睦鄰</button></li>
+            <li><button onclick="megaNavigate('esg')" class="mega-link">教育訓練</button></li>
+          </ul>
+        </div>
+
+        <!-- 第 4 欄：人才招募 & 新聞交流 NEWS & EXCHANGE -->
+        <div class="space-y-9">
+          <div>
+            <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+              人才招募 &amp; 新聞交流
+            </div>
+            <ul class="space-y-1.5">
+              <li><button onclick="megaNavigate('careers')" class="mega-link">加入豐順</button></li>
+              <li><button onclick="megaNavigate('careers')" class="mega-link">工作環境</button></li>
+              <li><button onclick="megaNavigate('careers')" class="mega-link">員工福利</button></li>
+              <li><button onclick="megaNavigate('careers')" class="mega-link">校園徵才</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-xs font-mono tracking-[0.18em] text-brass font-semibold pb-3 mb-4 border-b border-white/15">
+              新聞與交流 NEWS &amp; EXCHANGE
+            </div>
+            <ul class="space-y-1.5">
+              <li><button onclick="megaNavigate('news', null, '工程動態')" class="mega-link">最新消息</button></li>
+              <li><button onclick="megaNavigate('news', null, '媒體報導')" class="mega-link">媒體報導</button></li>
+              <li><button onclick="megaNavigate('esg', 'honors-section')" class="mega-link">得獎紀錄</button></li>
+              <li><button onclick="megaNavigate('news', null, '科技與永續')" class="mega-link">產業觀點&amp;合作經驗</button></li>
+              <li><button onclick="megaNavigate('contact')" class="mega-link">工程師經驗分享 / 工程交流</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 側邊垂直錨點導覽 -->
+  <aside id="sideRailMenu" class="side-rail" aria-label="側邊快速導覽">
+    <button type="button" onclick="navigateTo('home')" data-rail="home" class="active">TOP</button>
+    <button type="button" onclick="navigateTo('home', 'uvp-metrics-section')" data-rail="uvp">UVP</button>
+    <button type="button" onclick="navigateTo('about')" data-rail="about">ABOUT</button>
+    <button type="button" onclick="navigateTo('projects')" data-rail="projects">PROJECTS</button>
+    <button type="button" onclick="navigateTo('esg', 'honors-section')" data-rail="honors">HONORS</button>
+    <button type="button" onclick="navigateTo('news')" data-rail="news">NEWS</button>
+  </aside>
+
+  <!-- 主要內容容器 -->
+  <main id="app-content" class="flex-grow"></main>
+
+  <!-- 企業頁尾 -->
+  <footer class="w-full bg-[#090E14] text-slate-200 mt-24 border-t-4 border-brass">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10 items-start">
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-3.5">
+            <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" fill="#F5F4F0" stroke="#C5A059" stroke-width="3"/>
+              <path d="M60 4C37 4 17.5 17.8 9 37.5H32V16.5C40.2 11.2 49.8 8 60 8V4Z" fill="#1B3654"/>
+              <path d="M60 4C83 4 102.5 17.8 111 37.5H88V16.5C79.8 11.2 70.2 8 60 8V4Z" fill="#1B3654"/>
+              <path d="M60 116C37 116 17.5 102.2 9 82.5H32V103.5C40.2 108.8 49.8 112 60 112V116Z" fill="#1B3654"/>
+              <path d="M60 116C83 116 102.5 102.2 111 82.5H88V103.5C79.8 108.8 70.2 112 60 112V116Z" fill="#1B3654"/>
+              <line x1="6" y1="50" x2="26" y2="50" stroke="#1B3654" stroke-width="2.5"/>
+              <line x1="6" y1="68" x2="26" y2="68" stroke="#1B3654" stroke-width="2.5"/>
+              <line x1="94" y1="50" x2="114" y2="50" stroke="#1B3654" stroke-width="2.5"/>
+              <line x1="94" y1="68" x2="114" y2="68" stroke="#1B3654" stroke-width="2.5"/>
+              <path d="M35 28H73L70.5 41H67.5C67.5 35.5 64 32.5 57.5 32.5H48.5L44.5 52H52.5C58 52 60.5 49.5 62 44.5H65L61.5 62.5H58.5C59 57.5 57 55.5 51.5 55.5H43.8L39.2 78.5C38.4 82.5 39.5 84 44.5 84V87H25V84C29.5 84 31 82.5 31.8 78.5L39.8 38.5C40.6 34.5 39.5 33 35 33V28Z" fill="#1B3654"/>
+              <path d="M87.5 49.5C87.5 44.5 83.5 41.5 77.5 41.5C71.5 41.5 67.5 44.5 67.5 49C67.5 53.2 70.5 55.5 76.8 58.2C84.5 61.5 88.5 65.2 88.5 72.5C88.5 81.5 80.8 88 69.5 88C64.2 88 59.5 86.5 56.5 84.8L58.5 73.5H61.5C61.5 80.5 65.5 84.2 71.8 84.2C77.8 84.2 81.5 80.8 81.5 75.8C81.5 71.2 78.5 68.8 71.8 65.8C64.5 62.5 60.8 58.8 60.8 51.8C60.8 43.2 68 37.5 78.2 37.5C83 37.5 87.2 38.8 90.2 40.2L88.5 49.5H87.5Z" fill="#F5F4F0" stroke="#1B3654" stroke-width="2.2"/>
+            </svg>
+            <div>
+              <div class="text-lg sm:text-xl font-bold tracking-[0.14em] text-white whitespace-nowrap">豐順營造股份有限公司</div>
+              <div class="text-[10px] font-mono tracking-[0.16em] text-slate-400 mt-0.5 whitespace-nowrap">FENG SHUN CONSTRUCTION CO., LTD.</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-[1.9] max-w-sm">
+            深耕地下工程四十餘年，專精潛盾工程、泥濃式與長距離曲線推進、超高壓電力洞道、捷運、水利與下水道建設，以桃園新屋機械廠基地與科技工安守護城市地下脈動。
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-8 text-sm pt-1 lg:pl-6">
+          <ul class="space-y-4 text-slate-300">
+            <li><button onclick="navigateTo('home')" class="hover:text-brass transition-colors whitespace-nowrap">首頁總覽</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-brass transition-colors whitespace-nowrap">關於豐順</button></li>
+            <li><button onclick="navigateTo('projects')" class="hover:text-brass transition-colors whitespace-nowrap">工程實績</button></li>
+          </ul>
+          <ul class="space-y-4 text-slate-300">
+            <li><button onclick="navigateTo('esg')" class="hover:text-brass transition-colors whitespace-nowrap">我們的榮耀 &amp; ESG</button></li>
+            <li><button onclick="navigateTo('news')" class="hover:text-brass transition-colors whitespace-nowrap">新聞中心</button></li>
+            <li><button onclick="navigateTo('careers')" class="hover:text-brass transition-colors whitespace-nowrap">人才招募</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-sm text-slate-300 leading-relaxed pt-1">
+          <div class="text-white font-medium whitespace-nowrap">總公司營運處</div>
+          <div class="font-mono text-xs tracking-wide text-slate-400 whitespace-nowrap">8:00AM~5:00PM</div>
+          <div class="whitespace-nowrap">台北市中山區中山北路三段49號2樓之1</div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+        <div>© 2026 豐順營造股份有限公司</div>
+        <div class="font-mono">FENG SHUN CONSTRUCTION CO., LTD.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 工程案例詳情 Modal -->
+  <div id="project-modal" onclick="if(event.target === this) closeModal('project-modal')" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6">
+    <div class="bg-[#141D27] border border-white/15 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 bg-[#141D27]/95 backdrop-blur px-6 sm:px-8 pt-5 pb-3 flex items-center justify-between border-b border-white/10">
+        <div class="text-xs font-medium tracking-widest text-brass" id="modal-project-code">潛盾洞道</div>
+        <button onclick="closeModal('project-modal')" class="p-1.5 rounded hover:bg-white/10 text-slate-200 transition-colors" aria-label="關閉視窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-project-body" class="px-6 sm:px-8 pb-8 pt-4 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- 最新消息閱讀 Modal -->
+  <div id="news-modal" onclick="if(event.target === this) closeModal('news-modal')" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6">
+    <div class="bg-[#141D27] border border-white/15 rounded-lg max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-[#141D27]/95 backdrop-blur border-b border-white/10 px-6 py-4 flex items-center justify-between">
+        <div class="text-xs font-mono tracking-widest text-brass" id="modal-news-date">2026.10</div>
+        <button onclick="closeModal('news-modal')" class="p-2 rounded hover:bg-white/10 text-slate-200" aria-label="關閉視窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-news-body" class="p-6 sm:p-8 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 友善訊息提示 Toast -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300">
+    <div class="bg-[#141D27] text-slate-100 border border-white/15 border-l-4 border-l-brass px-5 py-4 rounded shadow-2xl max-w-sm flex items-start gap-3">
+      <span class="text-brass mt-0.5">✓</span>
+      <div class="text-sm leading-relaxed" id="toast-message">訊息已送出</div>
+    </div>
+  </div>
+
+  <script>
+    /* 1. 專業工程領域 OUR EXPERTISE（對應第三張設計稿 image_825229.png 六大圖示與工程實績篩選鍵值） */
+    const EXPERTISE_CARDS = [
+      {
+        key: 'shield',
+        title: '潛盾工程',
+        en: 'SHIELD TUNNELING',
+        desc: '土壓平衡式（EPB）與泥水加壓式潛盾工法，適用於深層軟弱土層、卵礫石與河川穿越。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="24"/>
+            <circle cx="32" cy="32" r="16"/>
+            <circle cx="32" cy="32" r="5"/>
+            <line x1="32" y1="8" x2="32" y2="16"/>
+            <line x1="32" y1="48" x2="32" y2="56"/>
+            <line x1="8" y1="32" x2="16" y2="32"/>
+            <line x1="48" y1="32" x2="56" y2="32"/>
+            <line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="43" y1="43" x2="49" y2="49"/>
+            <line x1="49" y1="15" x2="43" y2="21"/>
+            <line x1="21" y1="43" x2="15" y2="49"/>
+          </svg>
+        `
+      },
+      {
+        key: 'jacking',
+        title: '推進工程',
+        en: 'PIPE JACKING',
+        desc: '泥濃式推進與長距離急曲線推進技術，無須大面積開挖路面即可精準頂進管涵。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="18" cy="32" rx="7" ry="13"/>
+            <path d="M18 19H46C49.9 19 53 24.8 53 32C53 39.2 49.9 45 46 45H18"/>
+            <path d="M32 19C35.9 19 39 24.8 39 32C39 39.2 35.9 45 32 45"/>
+            <line x1="12" y1="32" x2="24" y2="32"/>
+          </svg>
+        `
+      },
+      {
+        key: 'mrt',
+        title: '捷運工程',
+        en: 'METRO & TRANSIT',
+        desc: '累積都會區捷運潛盾隧道、堆疊隧道及聯絡通道施工實績，嚴控地表沉陷。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="10" width="28" height="36" rx="6"/>
+            <line x1="18" y1="28" x2="46" y2="28"/>
+            <line x1="25" y1="15" x2="39" y2="15"/>
+            <circle cx="25" cy="37" r="2.2"/>
+            <circle cx="39" cy="37" r="2.2"/>
+            <line x1="22" y1="46" x2="16" y2="54"/>
+            <line x1="42" y1="46" x2="48" y2="54"/>
+            <line x1="14" y1="54" x2="50" y2="54"/>
+          </svg>
+        `
+      },
+      {
+        key: 'water',
+        title: '水利工程',
+        en: 'WATER INFRASTRUCTURE',
+        desc: '大口徑自來水輸水幹管與防洪分洪隧道推進，構築城市穩定供水與防洪韌性。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10C32 10 20 24.5 20 33C20 39.6 25.4 45 32 45C38.6 45 44 39.6 44 33C44 24.5 32 10 32 10Z"/>
+            <path d="M12 49C16 46 20 52 24 49C28 46 32 52 36 49C40 46 44 52 48 49C50 47.5 52 48.5 53 49"/>
+            <path d="M12 55C16 52 20 58 24 55C28 52 32 58 36 55C40 52 44 58 48 55C50 53.5 52 54.5 53 55"/>
+          </svg>
+        `
+      },
+      {
+        key: 'power',
+        title: '台電工程',
+        en: 'POWER CONDUIT',
+        desc: '345kV 與 161kV 特高壓地下電纜潛盾洞道及推管工程，強化國家電網供電穩定。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8L20 54"/>
+            <path d="M32 8L44 54"/>
+            <line x1="16" y1="22" x2="48" y2="22"/>
+            <line x1="13" y1="34" x2="51" y2="34"/>
+            <line x1="22" y1="44" x2="42" y2="44"/>
+            <line x1="14" y1="54" x2="50" y2="54"/>
+          </svg>
+        `
+      },
+      {
+        key: 'sewer',
+        title: '下水道工程',
+        en: 'SEWERAGE & CONNECTION',
+        desc: '公共污水下水道主幹管潛盾推進暨建築物用戶接管工程，改善都會水質與後巷環境。',
+        icon: `
+          <svg class="w-12 h-12 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 18H34C39.5 18 44 22.5 44 28V42"/>
+            <path d="M14 30H30C31.1 30 32 30.9 32 32V42"/>
+            <rect x="11" y="15" width="4" height="18" rx="1"/>
+            <rect x="29" y="42" width="18" height="4" rx="1"/>
+            <path d="M35 50C35 50 32 53.5 32 55.5C32 57.2 33.3 58.5 35 58.5C36.7 58.5 38 57.2 38 55.5C38 53.5 35 50 35 50Z"/>
+            <path d="M43 49C43 49 40.5 52 40.5 53.8C40.5 55.2 41.6 56.3 43 56.3C44.4 56.3 45.5 55.2 45.5 53.8C45.5 52 43 49 43 49Z"/>
+          </svg>
+        `
+      }
+    ];
+
+    /* 2. 完整服務項目（對應照片 2 專業領域 PROFESSIONAL 五大項目） */
+    const SERVICES_DATA = [
+      {
+        code: '01 · SHIELD TUNNELING',
+        title: '潛盾工程（土壓平衡／泥水加壓）',
+        desc: '涵蓋土壓平衡式（EPB）與泥水加壓式（Slurry）潛盾工法，適用於都市核心區、河川穿越與深層超高壓電纜洞道，嚴控開挖面水土壓與地表沉陷。',
+        highlight: '管徑 φ1,500mm–φ6,100mm · 累計完成 24,000+ m'
+      },
+      {
+        code: '02 · SLURRY JACKING',
+        title: '泥濃式推進工程',
+        desc: '透過高濃度泥漿穩定開挖面並包覆礫石與岩屑，搭配真空吸泥／泥漿循環系統，有效克服高地下水位與卵礫石互層地質。',
+        highlight: '適用高礫石層與高水壓地質 · 低地表干擾'
+      },
+      {
+        code: '03 · CURVED PIPE JACKING',
+        title: '推進工程（長距離曲線）',
+        desc: '整合反力牆、主推千斤頂、中繼押管站與自動導向測量，於狹小腹地與急曲線段精準頂進鋼筋混凝土管或鋼管。',
+        highlight: '長距離曲線推進累計逾 6,900+ m · 急曲線半徑控制'
+      },
+      {
+        code: '04 · HOUSE CONNECTION',
+        title: '用戶接管',
+        desc: '辦理建築物生活污水與雜排水銜接公共污水下水道及化糞池廢除，兼顧管線坡度品質、住戶溝通與後巷環境復舊。',
+        highlight: '雨污分流・後巷美化復舊・住戶友善施工'
+      },
+      {
+        code: '05 · MACHINERY MAINTENANCE',
+        title: '機械維修與整備',
+        desc: '依託桃園新屋機械廠、機修場與料場，提供潛盾機、推進機具、油壓系統與刀盤切刃之檢修、改裝與緊急現場支援。',
+        highlight: '桃園新屋自有機械廠・機修場・料場基地'
+      }
+    ];
+
+    function renderTunnelArtwork(variant, heightClass = 'h-64') {
+      if (variant === 'precast-rings') {
+        return `
+          <div class="relative w-full ${heightClass} bg-[#0F1A26] rounded overflow-hidden border border-white/10 select-none">
+            <svg class="w-full h-full object-cover" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="tunnelLightA" cx="54%" cy="52%" r="55%">
+                  <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.88"/>
+                  <stop offset="25%" stop-color="#64748B" stop-opacity="0.65"/>
+                  <stop offset="65%" stop-color="#1E334D" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#0B131D" stop-opacity="1"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="500" fill="url(#tunnelLightA)"/>
+              <g stroke="#C5A059" stroke-opacity="0.45" fill="none">
+                <circle cx="430" cy="260" r="380" stroke-width="2.5"/>
+                <circle cx="430" cy="260" r="315" stroke-width="2.2"/>
+                <circle cx="430" cy="260" r="255" stroke-width="2"/>
+                <circle cx="430" cy="260" r="200" stroke-width="1.6"/>
+                <circle cx="430" cy="260" r="152" stroke-width="1.3"/>
+                <circle cx="430" cy="260" r="112" stroke-width="1"/>
+              </g>
+              <text x="24" y="34" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11" opacity="0.85">SEC-01 // PRECAST SEGMENT LINING</text>
+              <text x="24" y="476" fill="#C5A059" font-family="JetBrains Mono" font-size="11">Ø 5,600mm · 真圓度誤差 &lt; 2.5mm</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (variant === 'power-conduit') {
+        return `
+          <div class="relative w-full ${heightClass} bg-[#0F1720] rounded overflow-hidden border border-white/10 select-none">
+            <svg class="w-full h-full object-cover" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="tunnelLightB" cx="50%" cy="46%" r="58%">
+                  <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.85"/>
+                  <stop offset="32%" stop-color="#475569" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="#0B1118" stop-opacity="1"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="500" fill="url(#tunnelLightB)"/>
+              <polygon points="280,500 520,500 422,255 378,255" fill="#1E293B" opacity="0.9"/>
+              <g stroke="#C5A059" fill="none" opacity="0.55">
+                <circle cx="400" cy="235" r="320" stroke-width="4"/>
+                <circle cx="400" cy="235" r="230" stroke-width="3"/>
+                <circle cx="400" cy="235" r="160" stroke-width="2.2"/>
+                <circle cx="400" cy="235" r="105" stroke-width="1.6"/>
+              </g>
+              <text x="24" y="34" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11" opacity="0.85">SEC-02 // HV UTILITY SHIELD TUNNEL</text>
+              <text x="24" y="476" fill="#C5A059" font-family="JetBrains Mono" font-size="11">345kV 特高壓電纜洞道 · 雙側抗震托架</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative w-full ${heightClass} bg-[#111A24] rounded overflow-hidden border border-white/10 select-none">
+          <svg class="w-full h-full object-cover" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="tunnelLightC" cx="34%" cy="54%" r="60%">
+                <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.85"/>
+                <stop offset="35%" stop-color="#475569" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#0C131B" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#tunnelLightC)"/>
+            <g stroke="#C5A059" fill="none" opacity="0.5">
+              <ellipse cx="420" cy="250" rx="370" ry="310" stroke-width="2.5"/>
+              <ellipse cx="395" cy="252" rx="300" ry="255" stroke-width="2"/>
+              <ellipse cx="365" cy="255" rx="235" ry="200" stroke-width="1.6"/>
+              <ellipse cx="330" cy="258" rx="175" ry="150" stroke-width="1.3"/>
+            </g>
+            <text x="24" y="34" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11" opacity="0.85">SEC-03 // CURVED RIBBED SEGMENT TUNNEL</text>
+            <text x="24" y="476" fill="#C5A059" font-family="JetBrains Mono" font-size="11">急曲線半徑控制 · 高抗滲預鑄鋼筋混凝土管片</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    /* 3. 工程實績資料（完整涵蓋電力洞道、交通隧道捷運、污水下水道、自來水水利、海外盾構） */
+    const PROJECTS_DATA = [
+      {
+        id: 'PRJ-2025-01',
+        category: 'power',
+        methodTags: ['shield', 'jacking'],
+        categoryLabel: '電力洞道工程（台電）',
+        status: '施工中',
+        year: '2024–2025',
+        voltage: '345kV',
+        shortTitle: '港風～中科、橫山～中科潛盾洞道工程（第三工區）',
+        title: '345kV 港風～中科、橫山～中科電纜線路潛盾洞道暨附屬機電統包工程（第三工區）',
+        location: '台中市龍井區',
+        client: '台灣電力股份有限公司中區施工處',
+        diameter: 'Ø5,700mm（φ5.83m EPB 1號機）',
+        length: '3,180 m',
+        depth: 'GL -40.45 m',
+        geology: '卵礫石層與粉質砂土互層',
+        image: 'ABA7900E-EF4F-477B-A1C6-2B45EDA30E18_2.jpg',
+        artwork: 'power-conduit',
+        specs: [
+          { label: '潛盾洞道', value: '3,155 m' },
+          { label: '推管洞道', value: '50 m' },
+          { label: '明挖涵洞', value: '410 m' },
+          { label: '開挖深度', value: '#1直井35.55 m<br />#2直井40.45 m' }
+        ],
+        summary: '採潛盾工法建構 345kV 超高壓電纜洞道，串聯中部電力節點，提升區域供電穩定與電網韌性。',
+        overview: '台電公司為配合「中部科學園區二期開發計畫」、「離岸風力發電加強電力網計畫」與「強化電網韌性建設計畫」，興建 345kV 港風～中科、港風～橫山及橫山～中科超高壓地下電纜洞道。本案為第三工區，採用 JIM TECHNOLOGY 製 φ5.83m EPB 土壓平衡式潛盾機推進。'
+      },
+      {
+        id: 'PRJ-2025-02',
+        category: 'power',
+        methodTags: ['shield'],
+        categoryLabel: '電力洞道工程（台電）',
+        status: '完工實績',
+        year: '2024–2025',
+        voltage: '161kV',
+        shortTitle: '松樹～廣豐電纜線路土木統包工程',
+        title: '161kV 松樹～廣豐電纜線路土木統包工程',
+        location: '桃園市八德區',
+        client: '台灣電力股份有限公司北區施工處',
+        diameter: 'Ø5,700mm',
+        length: '3,180 m',
+        depth: 'GL -25.0 m',
+        geology: '礫石層與黏土互層地質',
+        image: 'ABA7900E-EF4F-477B-A1C6-2B45EDA30E18_2.jpg',
+        artwork: 'power-conduit',
+        specs: [
+          { label: '潛盾洞道', value: '3,180 m' },
+          { label: '隧道內徑', value: 'Ø 5,700 mm' },
+          { label: '推進曲線', value: 'R = 120 m' },
+          { label: '開挖深度', value: 'GL -25.0 m' }
+        ],
+        summary: '採潛盾工法建構 161kV 高壓電纜洞道，串聯電力節點，提升區域供電穩定與韌性。',
+        overview: '採用中折式土壓平衡潛盾工法穿越高密度交通幹道與既有民生管線下方，全線配置高抗滲預鑄混凝土環片與雙側抗震電纜托架。'
+      },
+      {
+        id: 'PRJ-2025-03',
+        category: 'power',
+        methodTags: ['shield'],
+        categoryLabel: '電力洞道工程（台電）',
+        status: '完工實績',
+        year: '2024–2025',
+        voltage: '161kV',
+        shortTitle: '聖亭～欣楊A電纜線路土木暨附屬機電工程',
+        title: '161kV 聖亭～欣楊A電纜線路土木暨附屬機電工程',
+        location: '桃園市龍潭區・楊梅區',
+        client: '台灣電力股份有限公司北區施工處',
+        diameter: 'Ø5,700mm',
+        length: '3,180 m',
+        depth: 'GL -26.5 m',
+        geology: '台地紅土礫石層與砂質土層',
+        image: 'ABA7900E-EF4F-477B-A1C6-2B45EDA30E18_2.jpg',
+        artwork: 'power-conduit',
+        specs: [
+          { label: '潛盾洞道', value: '3,180 m' },
+          { label: '隧道內徑', value: 'Ø 5,700 mm' },
+          { label: '施工工班', value: '自有直屬工班' },
+          { label: '開挖深度', value: 'GL -26.5 m' }
+        ],
+        summary: '整合地下潛盾土木推進與洞內通風、照明、自動排水及防災監控等附屬機電工程。',
+        overview: '針對台地紅土礫石層特性，由自有潛盾機維修廠客製強化切刃盤耐磨配置，並結合 PMIS 與智慧監測系統如期竣工。'
+      },
+      {
+        id: 'PRJ-MRT-04',
+        category: 'mrt',
+        methodTags: ['shield'],
+        categoryLabel: '交通隧道工程（捷運）',
+        status: '完工實績',
+        year: '完工紀錄',
+        voltage: '捷運潛盾',
+        shortTitle: '高雄捷運 CO4 標潛盾隧道暨堆疊隧道工程',
+        title: '高雄捷運橘線 CO4 標潛盾隧道（含雙線堆疊隧道與聯絡通道）工程',
+        location: '高雄市',
+        client: '高雄捷運工程',
+        diameter: 'Ø5,600mm',
+        length: '4,760 m',
+        depth: 'GL -28.0 m',
+        geology: '沖積砂土與高地下水位層',
+        artwork: 'precast-rings',
+        specs: [
+          { label: '潛盾總長', value: '4,760 m' },
+          { label: '配置機具', value: '3 部潛盾機' },
+          { label: '施工區段', value: '4 井 8 掘進段' },
+          { label: '特殊工法', value: '雙線堆疊隧道' }
+        ],
+        summary: '配置三部潛盾機、四座出發與到達井、八掘進段，完成都會區雙線堆疊捷運潛盾隧道與聯絡通道。',
+        overview: '於都市狹窄道路下方精準控管上下線堆疊潛盾推進間距與地盤變位，展現大型都會軌道交通地下工程統籌與施工實力。'
+      },
+      {
+        id: 'PRJ-SEWER-05',
+        category: 'sewer',
+        methodTags: ['shield', 'jacking'],
+        categoryLabel: '污水管線工程（下水道）',
+        status: '完工實績',
+        year: '1997–1998',
+        voltage: '品質特優獎',
+        shortTitle: '大彎金泰段污水下水道乙幹管工程',
+        title: '環東＜天母＞快速道路第一期工程代辦大彎金泰段污水下水道乙幹管工程',
+        location: '台北市中山區・內湖區',
+        client: '台北市政府工務局衛生下水道工程處',
+        diameter: '潛盾／推進管涵',
+        length: '都市污水主幹管',
+        depth: '深層下水道',
+        geology: '基隆河沖積砂土與軟弱黏土層',
+        artwork: 'curved-sewer',
+        specs: [
+          { label: '品質榮譽', value: '行政院品質特優獎' },
+          { label: '工安榮譽', value: '勞安績優特優表揚' },
+          { label: '國際觀摩', value: 'ISTT 第15屆指定工地' },
+          { label: '品質認證', value: '台北市優良廠商' }
+        ],
+        summary: '榮獲行政院公共工程委員會全國品質特優獎、台北市政府勞安績優特優表揚及世界非開挖協會國際觀摩工地肯定。',
+        overview: '經台北市政府評鑑優等後獲全國品質特優工程肯定，並獲選為世界非開挖協會第 15 屆年會指定國際觀摩工地，吸引 15 個國家地區專家學者蒞臨交流。'
+      },
+      {
+        id: 'PRJ-WATER-06',
+        category: 'water',
+        methodTags: ['jacking', 'shield'],
+        categoryLabel: '自來水管線工程（水利）',
+        status: '完工實績',
+        year: '完工紀錄',
+        voltage: '大口徑輸水',
+        shortTitle: '大口徑自來水輸水幹管暨河川穿越推進工程',
+        title: '都會區大口徑自來水輸水幹管泥濃式推進與河川穿越工程',
+        location: '大台北・桃園地區',
+        client: '自來水與水利主管機關',
+        diameter: 'φ2,000mm–φ3,000mm',
+        length: '2,450 m',
+        depth: 'GL -22.0 m',
+        geology: '河床卵礫石與高水壓砂礫層',
+        artwork: 'curved-sewer',
+        specs: [
+          { label: '管線口徑', value: 'φ2,000–3,000mm' },
+          { label: '工法應用', value: '泥濃式長距離推進' },
+          { label: '穿越地形', value: '堤防與河床下方' },
+          { label: '水密測試', value: '100% 高壓水密合格' }
+        ],
+        summary: '採用泥濃式長距離推進工法穿越河川堤防與交通要道，確保大都會民生與產業用水大動脈安全無虞。',
+        overview: '針對高水壓河床卵礫石地層採用高濃度泥漿平衡開挖面水土壓，搭配中繼站頂進與雙重止水環配置，順利完成無開挖穿越施工。'
+      },
+      {
+        id: 'PRJ-OVERSEAS-07',
+        category: 'overseas',
+        methodTags: ['shield'],
+        categoryLabel: '海外盾構工程',
+        status: '完工實績',
+        year: '完工紀錄',
+        voltage: '海外實績',
+        shortTitle: '西氣東輸長江南京三江口盾構隧道暨新加坡工程',
+        title: '西氣東輸長江南京三江口盾構法隧道（水底穿越長江）暨海外地下工程',
+        location: '中國南京長江三江口・新加坡',
+        client: '國際能源與基礎建設業主',
+        diameter: 'Ø3,800mm',
+        length: '1,996 m',
+        depth: 'GL -60.0 m（水底段）',
+        geology: '水底高水壓、卵礫石與風化鈣質砂岩',
+        artwork: 'precast-rings',
+        specs: [
+          { label: '長江盾構', value: '全長 1,996 m' },
+          { label: '水底最大深', value: '約 60 m 高水壓' },
+          { label: '地質突破', value: '卵礫石與風化砂岩' },
+          { label: '海外版圖', value: '台灣・新加坡・中國' }
+        ],
+        summary: '累積台灣、新加坡與中國跨區域大型盾構施工經驗，成功完成深水底穿越長江 1,996m 高水壓盾構隧道。',
+        overview: '西氣東輸長江南京三江口盾構隧道全長 1,996m，水底穿越長江最大深度約 60m，克服高水壓密封、長江大堤保護與複合岩層掘進挑戰。'
+      }
+    ];
+
+    /* 4. 新聞與交流資料（對應照片 2 NEWS & EXCHANGE 五大分類） */
+    const NEWS_DATA = [
+      {
+        id: 'NEWS-01',
+        date: '2026.12.07',
+        category: '工程動態',
+        tagColor: 'bg-navy text-white',
+        title: '隧道襯砌線稿轉實景動態短片上線｜345kV 港風～中科、橫山～中科潛盾洞道（第三工區）',
+        summary: '結合隧道線稿轉實景襯砌推進短片與 φ5.83m EPB 土壓平衡式潛盾機工程資訊，展現地下洞道設計與施工成果。',
+        content: [
+          '豐順營造於首頁主視覺整合隧道襯砌線稿轉實景推進短片，呈現從設計線稿到混凝土環片襯砌洞道成型的完整工程意象。',
+          '同時於工程實績中收錄 345kV 港風～中科、橫山～中科電纜線路潛盾洞道暨附屬機電統包工程（第三工區）相關資訊。'
+        ]
+      },
+      {
+        id: 'NEWS-02',
+        date: '2026.10.18',
+        category: '科技與永續',
+        tagColor: 'bg-sage text-[#0D131A] font-semibold',
+        title: '產業觀點＆合作經驗｜豐順營造全面升級「AIoT 地下洞道智慧工安中樞」',
+        summary: '整合日本合作技術與桃園新屋機械廠整備能量，於在建潛盾工地導入定位系統、有害氣體監測與智慧預警平台。',
+        content: [
+          '地下潛盾施工環境具備高濕度、深縱深與封閉空間特性，豐順營造始終將每一位同仁平安回家視為最高準則。',
+          '透過即時監測氣體濃度、人員位置與推進參數，讓地面管理中心能即時掌握地底作業安全。'
+        ]
+      },
+      {
+        id: 'NEWS-03',
+        date: '1997.12.01',
+        category: '媒體報導',
+        tagColor: 'bg-brass text-[#0D131A] font-semibold',
+        title: '得獎紀錄與國際交流｜大彎金泰段污水下水道乙幹管工程獲全國品質特優獎並獲 15 國專家觀摩',
+        summary: '經台北市政府評鑑優等後獲行政院公共工程委員會全國品質特優獎，並獲選世界非開挖協會第 15 屆年會指定國際觀摩工地。',
+        content: [
+          '承攬環東＜天母＞快速道路第一期工程代辦大彎金泰段污水下水道乙幹管工程，獲行政院公共工程委員會評鑑為全國品質特優工程並獲頒特優獎。',
+          '同時獲選為世界非開挖協會第 15 屆年會指定國際觀摩工地，吸引 15 個國家地區專家學者蒞臨交流，並獲頒台北市政府勞安績優特優表揚。'
+        ]
+      }
+    ];
+
+    const TBM_ZONES = {
+      cutterhead: {
+        code: 'ZONE 01 // CUTTERHEAD',
+        title: '切刃盤與刀具客製化強化',
+        badge: '自有維修廠核心工藝',
+        desc: '依據各地區地質鑽探報告（軟弱黏土、粉砂層或高強度卵礫石層），於自有維修廠精算切刃盤開口率、重新焊接耐磨合金層並配置滾刀與刮刀，大幅降低推進阻力與刀具磨耗停機風險。',
+        metrics: ['支援土壓平衡式（EPB）與泥水加壓式潛盾機', '支援 φ1500mm–φ6100mm 洞道與推進機具整備']
+      },
+      drive: {
+        code: 'ZONE 02 // MAIN BEARING & DRIVE',
+        title: '主軸承密封與油壓驅動系統大修',
+        badge: '高水壓地層關鍵保障',
+        desc: '具備完整拆解與精密量測設備，針對高水壓深層隧道需求，執行主驅動軸承檢測、多道唇形密封圈更換及高壓液壓馬達測試，出廠前均須通過嚴格測試。',
+        metrics: ['自有桃園新屋機械廠、機修場與料場支援', '縮短現場機具檢修與緊急支援時程']
+      },
+      erector: {
+        code: 'ZONE 03 // SEGMENT ERECTOR',
+        title: '六自由度環片組裝機微調校準',
+        badge: '真圓度工藝保證',
+        desc: '針對環片組裝機（Erector）油壓比例閥與真空吸盤進行精準同步校準，配合自有工班組裝預鑄混凝土環片，確保洞道成型品質與接縫止水表現。',
+        metrics: ['累計完成潛盾洞道 24,000+ 公尺', '長距離曲線推進累計逾 6,900 公尺']
+      },
+      aiot: {
+        code: 'ZONE 04 // AIoT TELEMETRY',
+        title: 'AIoT 推進數據與科技工安中樞整合',
+        badge: '數位化施工大腦',
+        desc: '整合千斤頂推力、土艙壓力、注漿量與自動測量數據，並同步串聯洞內氣體與人員定位系統，讓地表管理中心即時掌握地底作業狀態。',
+        metrics: ['100% 推進參數雲端即時可視化', '異常狀態自動預警通報機制']
+      }
+    };
+
+    let currentView = 'home';
+    let currentProjectFilter = 'all';
+    let currentNewsFilter = 'all';
+    let activeTbmZone = 'cutterhead';
+    let metricsAnimated = false;
+
+    /* 全螢幕網站地圖 MENU 開關控制 */
+    function openMegaMenu() {
+      const overlay = document.getElementById('megaOverlay');
+      if (!overlay) return;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMegaMenu() {
+      const overlay = document.getElementById('megaOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function megaNavigate(viewId, sectionId = null, filterValue = null) {
+      closeMegaMenu();
+      if (viewId === 'projects' && filterValue) {
+        currentProjectFilter = filterValue;
+      }
+      if (viewId === 'news' && filterValue) {
+        currentNewsFilter = filterValue;
+      }
+      navigateTo(viewId, sectionId);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMegaMenu();
+        closeModal('project-modal');
+        closeModal('news-modal');
+      }
+    });
+
+    function syncSideRailActive() {
+      document.querySelectorAll('[data-rail]').forEach((btn) => {
+        const target = btn.getAttribute('data-rail');
+        const isActive =
+          (currentView === 'home' && target === 'home') ||
+          (currentView === target);
+        btn.classList.toggle('active', isActive);
+      });
+    }
+
+    function navigateTo(viewId, sectionId = null) {
+      currentView = viewId;
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        if (el.getAttribute('data-nav') === viewId) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      syncSideRailActive();
+      renderCurrentView();
+
+      if (sectionId) {
+        setTimeout(() => {
+          const targetEl = document.getElementById(sectionId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-message');
+      if (!box || !msg) return;
+      msg.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4200);
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      switch (currentView) {
+        case 'home':
+          container.innerHTML = buildHomeView();
+          bindHomeInteractive();
+          break;
+        case 'about':
+          container.innerHTML = buildAboutView();
+          break;
+        case 'projects':
+          container.innerHTML = buildProjectsView();
+          break;
+        case 'news':
+          container.innerHTML = buildNewsView();
+          break;
+        case 'esg':
+          container.innerHTML = buildEsgView();
+          break;
+        case 'careers':
+          container.innerHTML = buildCareersView();
+          break;
+        case 'contact':
+          container.innerHTML = buildContactView();
+          break;
+        default:
+          container.innerHTML = buildHomeView();
+          bindHomeInteractive();
+      }
+      syncSideRailActive();
+    }
+
+    function bindHomeInteractive() {
+      metricsAnimated = false;
+      const metricsBar = document.getElementById('dynamicMetricsBar');
+      const triggerMetrics = () => {
+        if (metricsAnimated || !metricsBar) return;
+        metricsAnimated = true;
+        metricsBar.classList.add('in-view');
+
+        metricsBar.querySelectorAll('.count-num').forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const suffix = el.dataset.suffix || '';
+          const comma = el.dataset.comma === 'true';
+          const duration = 1600;
+          const start = performance.now();
+
+          function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            el.textContent = `${comma ? v.toLocaleString('en-US') : v}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      };
+
+      if (metricsBar) {
+        const rect = metricsBar.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          triggerMetrics();
+        } else {
+          const mObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                triggerMetrics();
+                mObs.disconnect();
+              }
+            });
+          }, { threshold: 0.2 });
+          mObs.observe(metricsBar);
+        }
+      }
+    }
+
+    function buildHomeView() {
+      return `
+        <div class="view-fade-in">
+          <!-- Hero 主視覺區塊（結合照片 1 排版與隧道襯砌背景） -->
+          <section class="relative overflow-hidden border-b border-white/10 bg-[#0A0F15] min-h-[calc(100vh-5rem)] flex items-center">
+            <div class="absolute inset-0 z-0 pointer-events-none select-none">
+              <img
+                src="Gemini_Generated_Image_qb8lrqb8lrqb8lrq.jpg"
+                alt="豐順營造潛盾隧道實景與建築製圖融合背景"
+                onerror="this.style.display='none';"
+                class="w-full h-full object-cover object-center opacity-35 mix-blend-luminosity"
+              />
+              <video
+                id="bgTunnelVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="783453_0_2.jpg"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+              >
+                <source src="影片-隧道完成樣貌.mp4" type="video/mp4" />
+                <source src="assets/影片-隧道完成樣貌.mp4" type="video/mp4" />
+                <source src="video_1.mp4" type="video/mp4" />
+                <source src="assets/video_1.mp4" type="video/mp4" />
+              </video>
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(90deg, rgba(10, 15, 21, 0.88) 0%, rgba(10, 15, 21, 0.56) 52%, rgba(10, 15, 21, 0.24) 100%);"
+              ></div>
+            </div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-24 py-20 lg:py-28">
+              <div class="max-w-4xl space-y-6">
+                <div class="flex items-center gap-3">
+                  <span class="w-1 h-4 bg-brass"></span>
+                  <span class="font-mono text-xs tracking-[0.26em] text-brass uppercase">TUNNEL LINING &amp; UNDERGROUND INFRASTRUCTURE</span>
+                </div>
+
+                <h1
+                  class="font-serif font-bold text-white leading-[1.24] tracking-[0.04em]"
+                  style="font-size: clamp(2.35rem, 5vw, 4.85rem); text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);"
+                >
+                  深耕地下工程四十年<br />
+                  支撐城市基礎建設的力量
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200/90 leading-[1.9] max-w-2xl">
+                  從線稿設計到襯砌洞道成型，每一環皆承載地層穩定與城市安全。專精潛盾工程、泥濃式推進、長距離曲線推進、超高壓電力洞道、交通隧道與下水道建設。
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-3">
+                  <button
+                    onclick="document.getElementById('uvp-metrics-section').scrollIntoView({behavior:'smooth'})"
+                    class="px-6 py-3.5 border border-white/40 bg-white/[0.04] hover:border-brass hover:bg-brass hover:text-[#0D131A] text-white text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors"
+                  >
+                    核心價值 UVP →
+                  </button>
+                  <button
+                    onclick="navigateTo('projects')"
+                    class="px-6 py-3.5 border border-white/40 bg-white/[0.04] hover:border-brass hover:bg-brass hover:text-[#0D131A] text-white text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors"
+                  >
+                    探索工程實績 →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 核心價值 UVP 數據指標列（結合第三張設計稿 image_825229.png 之四組精緻線稿圖示 + 統一霧金與銀白配色） -->
+          <section id="uvp-metrics-section" class="bg-[#111922] border-b border-white/10 py-14 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div id="dynamicMetricsBar" class="metrics-bar grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. 40+ 年工程經驗 -->
+                <div class="bg-[#16202C] border border-white/10 rounded-lg p-6 flex flex-col justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+                      <svg class="w-11 h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="32" cy="30" r="14"/>
+                        <polygon points="32,22 34.5,27.2 40.2,28 36,32 37,37.6 32,34.9 27,37.6 28,32 23.8,28 29.5,27.2"/>
+                        <path d="M18 16C12 22 11 33 17 41"/>
+                        <path d="M46 16C52 22 53 33 47 41"/>
+                        <path d="M25 43L22 54L32 49L42 54L39 43"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-mono text-2xl xl:text-[1.72rem] font-bold text-brass whitespace-nowrap tracking-tight">
+                        <span class="count-num" data-target="40" data-suffix="+">0+</span>
+                      </div>
+                      <div class="text-xs font-medium text-white mt-0.5">年工程經驗</div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">深耕地下工程領域</div>
+                    </div>
+                  </div>
+                  <div class="metric-progress mt-4 h-0.5 bg-white/10 overflow-hidden"><span></span></div>
+                </div>
+
+                <!-- 2. 24,000+ m 潛盾施工總長度 -->
+                <div class="bg-[#16202C] border border-white/10 rounded-lg p-6 flex flex-col justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+                      <svg class="w-11 h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 48V32C10 19.8 19.8 10 32 10C44.2 10 54 19.8 54 32V48"/>
+                        <path d="M16 48V32C16 23.2 23.2 16 32 16C40.8 16 48 23.2 48 32V48"/>
+                        <path d="M22 48V32C22 26.5 26.5 22 32 22C37.5 22 42 26.5 42 32V48"/>
+                        <line x1="8" y1="48" x2="56" y2="48"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-mono text-2xl xl:text-[1.72rem] font-bold text-brass whitespace-nowrap tracking-tight">
+                        <span class="count-num" data-target="24000" data-suffix="+ m" data-comma="true">0+ m</span>
+                      </div>
+                      <div class="text-xs font-medium text-white mt-0.5">潛盾施工總長度</div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">累積突破</div>
+                    </div>
+                  </div>
+                  <div class="metric-progress mt-4 h-0.5 bg-white/10 overflow-hidden"><span></span></div>
+                </div>
+
+                <!-- 3. 16+ 完成標段大型公共工程經驗 -->
+                <div class="bg-[#16202C] border border-white/10 rounded-lg p-6 flex flex-col justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+                      <svg class="w-11 h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="14" y="20" width="16" height="32"/>
+                        <rect x="34" y="12" width="16" height="40"/>
+                        <line x1="10" y1="52" x2="54" y2="52"/>
+                        <line x1="20" y1="27" x2="24" y2="27"/>
+                        <line x1="20" y1="34" x2="24" y2="34"/>
+                        <line x1="20" y1="41" x2="24" y2="41"/>
+                        <line x1="40" y1="19" x2="44" y2="19"/>
+                        <line x1="40" y1="26" x2="44" y2="26"/>
+                        <line x1="40" y1="33" x2="44" y2="33"/>
+                        <line x1="40" y1="40" x2="44" y2="40"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-mono text-2xl xl:text-[1.72rem] font-bold text-brass whitespace-nowrap tracking-tight">
+                        <span class="count-num" data-target="16" data-suffix="+">0+</span>
+                      </div>
+                      <div class="text-xs font-medium text-white mt-0.5">完成標段</div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">大型公共工程經驗</div>
+                    </div>
+                  </div>
+                  <div class="metric-progress mt-4 h-0.5 bg-white/10 overflow-hidden"><span></span></div>
+                </div>
+
+                <!-- 4. 海內外工程：台灣・新加坡・中國 -->
+                <div class="bg-[#16202C] border border-white/10 rounded-lg p-6 flex flex-col justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+                      <svg class="w-11 h-11 text-brass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="32" cy="32" r="20"/>
+                        <ellipse cx="32" cy="32" rx="9" ry="20"/>
+                        <line x1="12" y1="32" x2="52" y2="32"/>
+                        <path d="M16 21C21 23 26 24 32 24C38 24 43 23 48 21"/>
+                        <path d="M16 43C21 41 26 40 32 40C38 40 43 41 48 43"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-serif text-xl xl:text-[1.45rem] font-bold text-brass whitespace-nowrap tracking-tight">
+                        海內外工程
+                      </div>
+                      <div class="text-xs font-medium text-white mt-0.5">台灣・新加坡・中國</div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">國際工程實績</div>
+                    </div>
+                  </div>
+                  <div class="metric-progress mt-4 h-0.5 bg-white/10 overflow-hidden"><span></span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 專業工程領域 OUR EXPERTISE（結合第三張設計稿 image_825229.png 六大圖示卡片） -->
+          <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div class="flex items-baseline gap-4">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">專業工程領域</h2>
+                <span class="font-mono text-xs tracking-[0.24em] text-slate-400 uppercase">OUR EXPERTISE</span>
+              </div>
+              <button onclick="navigateTo('about', 'services-section')" class="text-sm text-brass font-medium hover:text-white transition-colors self-start md:self-auto">
+                檢視五大服務項目與自有維修廠 →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+              ${EXPERTISE_CARDS.map((item) => `
+                <button
+                  onclick="openExpertiseProjects('${item.key}')"
+                  class="expertise-card group bg-[#141D27] border border-white/10 rounded-lg px-4 py-8 text-center flex flex-col items-center justify-between min-h-[196px]"
+                >
+                  <div class="pt-1 transition-transform duration-300 group-hover:scale-105">
+                    ${item.icon}
+                  </div>
+                  <div class="space-y-2.5 mt-4">
+                    <div class="font-serif text-base font-bold text-white group-hover:text-brass transition-colors">${item.title}</div>
+                    <span class="expertise-line block w-6 h-[2px] bg-brass/60 mx-auto transition-all duration-300"></span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 精選工程實績 OUR PROJECTS -->
+          <section class="bg-[#111922] border-y border-white/10 py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="flex items-baseline gap-4">
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">精選工程實績</h2>
+                  <span class="font-mono text-xs tracking-[0.24em] text-slate-400 uppercase">OUR PROJECTS</span>
+                </div>
+                <button onclick="navigateTo('projects')" class="px-5 py-2.5 rounded border border-brass text-brass text-sm font-medium hover:bg-brass hover:text-[#0D131A] transition-colors self-start md:self-auto">
+                  查看更多實績 →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${PROJECTS_DATA.slice(0, 4).map((prj) => `
+                  <article onclick="openProjectModal('${prj.id}')" class="craft-card group cursor-pointer bg-[#16202C] border border-white/10 rounded-lg overflow-hidden flex flex-col">
+                    <div class="relative w-full h-44 bg-[#0B1118] overflow-hidden border-b border-white/10">
+                      <img
+                        src="${prj.image || 'ABA7900E-EF4F-477B-A1C6-2B45EDA30E18_2.jpg'}"
+                        alt="${prj.title}"
+                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div class="hidden w-full h-full">
+                        ${renderTunnelArtwork(prj.artwork, 'h-44')}
+                      </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div class="space-y-2">
+                        <div class="text-[11px] font-medium text-brass">${prj.categoryLabel}</div>
+                        <h3 class="font-serif text-base font-bold text-white leading-snug group-hover:text-brass transition-colors">
+                          ${prj.shortTitle}
+                        </h3>
+                      </div>
+                      <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <span>${prj.voltage}</span>
+                        <span>全長 ${prj.length}</span>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 安全・品質・永續橫幅（結合第三張設計稿 image_825229.png 四大永續圖示） -->
+          <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#0F2436] via-[#132C3A] to-[#122926] py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wider">安全・品質・永續</h2>
+                  <p class="text-sm text-slate-200 leading-relaxed">
+                    落實工安文化・追求工程品質・實踐永續發展
+                  </p>
+                  <div class="pt-2">
+                    <button onclick="navigateTo('esg')" class="px-5 py-2.5 border border-white/40 hover:border-brass hover:bg-brass hover:text-[#0D131A] text-white text-xs tracking-[0.18em] transition-colors">
+                      了解更多 →
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+                  <button onclick="navigateTo('esg')" class="group space-y-3 p-3 rounded hover:bg-white/5 transition-colors">
+                    <svg class="w-11 h-11 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M32 10L16 17V31C16 42.5 22.8 52.3 32 56C41.2 52.3 48 42.5 48 31V17L32 10Z"/>
+                      <line x1="32" y1="24" x2="32" y2="38"/>
+                      <line x1="25" y1="31" x2="39" y2="31"/>
+                    </svg>
+                    <div class="text-sm font-medium text-white group-hover:text-brass">工安第一</div>
+                  </button>
+
+                  <button onclick="navigateTo('esg', 'honors-section')" class="group space-y-3 p-3 rounded hover:bg-white/5 transition-colors">
+                    <svg class="w-11 h-11 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="32" cy="26" r="13"/>
+                      <path d="M26 26L30 30L38 22"/>
+                      <path d="M25 38L22 52L32 47L42 52L39 38"/>
+                    </svg>
+                    <div class="text-sm font-medium text-white group-hover:text-brass">品質管理</div>
+                  </button>
+
+                  <button onclick="navigateTo('esg')" class="group space-y-3 p-3 rounded hover:bg-white/5 transition-colors">
+                    <svg class="w-11 h-11 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 42H36C41 42 46 39 50 35"/>
+                      <path d="M14 48H34C40 48 45 45 50 40"/>
+                      <path d="M32 34V22"/>
+                      <path d="M32 24C25 24 22 18 22 14C28 14 32 18 32 24Z"/>
+                      <path d="M32 27C39 27 42 21 42 17C36 17 32 21 32 27Z"/>
+                    </svg>
+                    <div class="text-sm font-medium text-white group-hover:text-brass">環境永續</div>
+                  </button>
+
+                  <button onclick="navigateTo('esg')" class="group space-y-3 p-3 rounded hover:bg-white/5 transition-colors">
+                    <svg class="w-11 h-11 text-brass mx-auto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="32" cy="23" r="5"/>
+                      <circle cx="20" cy="26" r="4"/>
+                      <circle cx="44" cy="26" r="4"/>
+                      <path d="M23 43C23 37.5 27 34 32 34C37 34 41 37.5 41 43"/>
+                      <path d="M13 43C13 39 16 36.5 20 36.5"/>
+                      <path d="M51 43C51 39 48 36.5 44 36.5"/>
+                    </svg>
+                    <div class="text-sm font-medium text-white group-hover:text-brass">社會共融</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 董事長理念與新聞中心雙欄 -->
+          <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <div onclick="navigateTo('about', 'chairman-section')" class="group cursor-pointer lg:col-span-5 bg-gradient-to-br from-[#1B3654] to-[#111C29] border border-white/15 text-white rounded-lg p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-6 relative z-10 pt-2">
+                  <blockquote class="font-serif text-xl sm:text-2xl leading-[1.6] text-white">
+                    「地底下的工程雖然被泥土覆蓋、不為路人所見，但正因為看不見，更需要最嚴謹的良心與工藝去守護。」
+                  </blockquote>
+                  <p class="text-sm text-slate-300 leading-[1.85] max-w-md">
+                    四十多年來，我們堅持培養自己的工班、建立自己的潛盾機維修廠，不走捷徑、不負所託，只為讓每一座城市的地下脈動穩健運行百年。
+                  </p>
+                </div>
+                <div class="pt-8 mt-8 border-t border-white/15 flex items-center justify-between relative z-10">
+                  <div>
+                    <div class="text-xs text-slate-400">豐順營造股份有限公司</div>
+                    <div class="font-serif text-base text-brass mt-0.5">董事長 經營理念專欄</div>
+                  </div>
+                  <button type="button" class="px-4 py-2 rounded border border-brass text-brass text-xs group-hover:bg-brass group-hover:text-[#0D131A] font-semibold transition-colors">
+                    閱讀全文 →
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between pb-4 border-b border-white/15 mb-4">
+                    <h2 class="font-serif text-2xl font-bold text-white">新聞中心與工程動態</h2>
+                    <button onclick="navigateTo('news')" class="text-xs font-medium text-brass hover:text-white transition-colors">
+                      所有消息 →
+                    </button>
+                  </div>
+
+                  <div class="divide-y divide-white/10">
+                    ${NEWS_DATA.map((item) => `
+                      <div onclick="openNewsModal('${item.id}')" class="py-5 cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1.5">
+                          <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs text-slate-400">${item.date}</span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-medium ${item.tagColor}">${item.category}</span>
+                          </div>
+                          <h3 class="text-base font-medium text-slate-100 group-hover:text-brass transition-colors leading-relaxed">
+                            ${item.title}
+                          </h3>
+                        </div>
+                        <span class="text-xs font-mono text-brass shrink-0 group-hover:translate-x-1 transition-transform">READ →</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-white/10">
+                  <button onclick="navigateTo('esg', 'honors-section')" class="p-6 rounded-lg bg-sage/15 border border-sage/35 text-left hover:border-sage transition-colors group">
+                    <div class="font-serif text-lg font-bold text-white group-hover:text-sage transition-colors">我們的榮耀與企業實踐 →</div>
+                  </button>
+                  <button onclick="navigateTo('careers')" class="p-6 rounded-lg bg-brass/15 border border-brass/35 text-left hover:border-brass transition-colors group">
+                    <div class="font-serif text-lg font-bold text-white group-hover:text-brass transition-colors">加入豐順團隊 →</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function openExpertiseProjects(key) {
+      if (key === 'shield' || key === 'jacking') {
+        currentProjectFilter = 'all';
+      } else {
+        currentProjectFilter = key;
+      }
+      navigateTo('projects');
+    }
+
+    function buildAboutView() {
+      const zone = TBM_ZONES[activeTbmZone];
+      return `
+        <div class="view-fade-in">
+          <section class="architectural-grid border-b border-white/10 py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-3">ABOUT FENG SHUN · 關於豐順</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                深耕地下工程四十年，支撐城市基礎建設的力量
+              </h1>
+              <p class="text-base text-slate-300 leading-[1.85] max-w-3xl mt-5">
+                豐順營造股份有限公司創立於民國 73 年 12 月，為甲級綜合營造廠。專精潛盾工程（土壓平衡／泥水加壓）、泥濃式推進工程、推進工程（長距離曲線）、用戶接管與機械維修整備，並於桃園新屋建置自有機械廠、機修場與料場基地。
+              </p>
+
+              <div class="flex flex-wrap gap-3 mt-8 pt-6 border-t border-white/10">
+                <button onclick="document.getElementById('services-section').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded bg-brass text-[#0D131A] text-xs font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
+                  專業領域（五大核心服務）
+                </button>
+                <button onclick="document.getElementById('chairman-section').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded bg-[#141D27] border border-white/20 text-slate-200 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                  經營理念
+                </button>
+                <button onclick="document.getElementById('org-section').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded bg-[#141D27] border border-white/20 text-slate-200 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                  組織架構
+                </button>
+                <button onclick="document.getElementById('tbm-plant-section').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded bg-[#141D27] border border-white/20 text-slate-200 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                  機械維修與整備廠
+                </button>
+                <button onclick="document.getElementById('milestones-section').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded bg-[#141D27] border border-white/20 text-slate-200 text-xs font-medium tracking-wider hover:border-brass transition-colors">
+                  發展沿革
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 專業領域 PROFESSIONAL 五大項目 -->
+          <section id="services-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 border-b border-white/10 scroll-mt-24">
+            <div class="mb-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-2">PROFESSIONAL · 專業領域</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">五大核心工法與機具整備服務</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${SERVICES_DATA.map((srv) => `
+                <div class="craft-card bg-[#141D27] border border-white/10 rounded-lg p-7 flex flex-col justify-between space-y-4">
+                  <div class="space-y-3">
+                    <div class="text-xs font-mono text-brass tracking-wider">${srv.code}</div>
+                    <h3 class="font-serif text-xl font-bold text-white">${srv.title}</h3>
+                    <p class="text-sm text-slate-300 leading-[1.85]">${srv.desc}</p>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 text-xs font-mono text-sage">
+                    ✓ ${srv.highlight}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 經營理念 -->
+          <section id="chairman-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 border-b border-white/10 scroll-mt-24">
+            <div class="mb-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-2">MANAGEMENT PHILOSOPHY · 經營理念</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+                看不見的工程，更需要看得見的良心
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div class="lg:col-span-5 space-y-6">
+                <div class="bg-[#141D27] p-4 rounded-lg border border-white/10">
+                  ${renderTunnelArtwork('power-conduit', 'h-72')}
+                </div>
+                <div class="p-6 rounded-lg bg-[#16202C] border border-white/10 text-slate-200 space-y-3">
+                  <div class="text-xs font-mono text-brass tracking-widest">THREE PILLARS OF BELIEF</div>
+                  <ul class="space-y-2.5 text-sm">
+                    <li class="flex items-start gap-2.5"><span class="text-brass">01.</span><span>對地質保持敬畏，用精準工藝取代僥倖</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-brass">02.</span><span>把老師傅的手藝與科技工安傳承給下一代</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-brass">03.</span><span>誠信履約，做業主與社會最放心的夥伴</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <article class="lg:col-span-7 space-y-6 text-slate-300 leading-[1.95] text-base">
+                <p class="font-serif text-xl text-white font-semibold leading-relaxed border-l-4 border-brass pl-5">
+                  「營造業是一份良心事業，而地下水道與潛盾工程，更是良心中的良心。工程完工覆土之後，地表恢復車水馬龍，沒有人會每天看見地底下的環片接縫；但我們自己知道，這條隧道必須安穩服務這座城市一百年。」
+                </p>
+                <p>
+                  四十多年前，我們踏入地下水道與潛盾施工領域，面對台灣多變的沖積層、高地下水位與堅硬的卵礫石層，堅持建立直屬自有工班並建置自有潛盾機維修廠，讓關鍵機具與工法掌握在自己手中。
+                </p>
+                <p>
+                  近年來，我們更積極將四十餘年累積的職人經驗與數位監測科技結合，推動科技工安與環境永續，為台灣打造更韌性的城市地下生命線。
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 組織架構 -->
+          <section id="org-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 border-b border-white/10 scroll-mt-24">
+            <div class="mb-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-2">ORGANIZATION · 組織架構</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">專業分工與垂直整合工程體系</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">DEPT 01</div>
+                <h3 class="font-serif text-lg font-bold text-white">工程管理處</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">統籌潛盾、推進、電力洞道、捷運與下水道專案施工進度、工法規劃與介面協調。</p>
+              </div>
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">DEPT 02</div>
+                <h3 class="font-serif text-lg font-bold text-white">機電整備與維修廠</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">桃園新屋機械廠、機修場與料場基地，專責潛盾機、推進設備與油壓系統整備。</p>
+              </div>
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">DEPT 03</div>
+                <h3 class="font-serif text-lg font-bold text-white">品管與職安衛中心</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">落實三級品管、自主安全衛生管理、AIoT 洞內氣體與人員定位監測。</p>
+              </div>
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">DEPT 04</div>
+                <h3 class="font-serif text-lg font-bold text-white">採購與行政管理部</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">環片與工程資材供應鏈管理、教育訓練、財務稽核與企業永續推動。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 自有潛盾機維修廠 -->
+          <section id="tbm-plant-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 scroll-mt-24">
+            <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 sm:p-10">
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
+                <div>
+                  <span class="text-xs font-mono tracking-widest text-brass uppercase">PROPRIETARY TBM PLANT · 互動式工藝解析</span>
+                  <h2 class="font-serif text-2xl font-bold text-white mt-1">機械維修與整備廠能量總覽</h2>
+                </div>
+                <p class="text-xs text-slate-400">點擊下方機組模組，檢視豐順營造機具整備與推進能量</p>
+              </div>
+
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
+                ${Object.entries(TBM_ZONES).map(([key, item]) => `
+                  <button onclick="selectTbmZone('${key}')" class="p-3.5 rounded text-left border transition-all ${activeTbmZone === key ? 'bg-brass text-[#0D131A] border-brass shadow-sm font-semibold' : 'bg-[#0D131A] text-slate-200 border-white/15 hover:border-brass'}">
+                    <div class="text-[10px] font-mono ${activeTbmZone === key ? 'text-[#0D131A]/80' : 'text-slate-400'}">${item.code.split('//')[0]}</div>
+                    <div class="text-sm font-bold mt-1">${item.title.slice(0, 8)}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0D131A] p-6 sm:p-8 rounded-lg border border-white/10">
+                <div class="lg:col-span-5">
+                  <div class="bg-[#111C28] rounded-lg p-5 border border-white/10">
+                    <svg class="w-full h-56" viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="420" height="240" fill="#111C28"/>
+                      <rect x="75" y="55" width="260" height="130" rx="4" stroke="#E2E8F0" stroke-width="2" fill="#1B3654" fill-opacity="0.65"/>
+                      <rect x="52" y="50" width="22" height="140" rx="3" fill="${activeTbmZone === 'cutterhead' ? '#C5A059' : '#64748B'}"/>
+                      <rect x="85" y="85" width="75" height="70" rx="3" fill="${activeTbmZone === 'drive' ? '#C5A059' : '#2C4A6E'}" stroke="#E2E8F0" stroke-width="1.2"/>
+                      <circle cx="245" cy="120" r="36" fill="${activeTbmZone === 'erector' ? '#C5A059' : '#223B58'}" stroke="#E2E8F0" stroke-width="1.5"/>
+                      <rect x="305" y="75" width="45" height="35" rx="3" fill="${activeTbmZone === 'aiot' ? '#6F9987' : '#2C4A6E'}" stroke="#E2E8F0" stroke-width="1.2"/>
+                      <text x="16" y="224" fill="#C5A059" font-family="JetBrains Mono" font-size="10">TBM OVERHAUL BLUEPRINT // ${zone.code}</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="inline-block px-3 py-1 rounded bg-brass/20 text-brass text-xs font-medium">${zone.badge}</div>
+                  <h3 class="font-serif text-2xl font-bold text-white">${zone.title}</h3>
+                  <p class="text-sm sm:text-base text-slate-300 leading-[1.85]">${zone.desc}</p>
+                  <div class="flex flex-wrap gap-3 pt-2">
+                    ${zone.metrics.map((m) => `
+                      <span class="px-3.5 py-1.5 rounded bg-white/5 border border-white/15 text-xs font-mono text-slate-200">✓ ${m}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 發展沿革 -->
+          <section id="milestones-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-12 scroll-mt-24">
+            <div class="mb-10">
+              <div class="text-xs font-mono tracking-[0.2em] text-brass uppercase mb-2">MILESTONES · 發展沿革</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">一步一腳印，累積四十餘年地下工程信賴</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="border-t-2 border-brass pt-5 space-y-2">
+                <div class="font-mono text-sm font-bold text-brass">1984 (民國73年)</div>
+                <h3 class="font-serif text-lg font-bold text-white">創立奠基</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">創立豐順營造股份有限公司，深耕地下水道與土木工程。</p>
+              </div>
+              <div class="border-t-2 border-brass pt-5 space-y-2">
+                <div class="font-mono text-sm font-bold text-brass">1988–2000s</div>
+                <h3 class="font-serif text-lg font-bold text-white">潛盾、捷運與海外盾構</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">跨足潛盾隧道、超高壓電纜洞道、高雄捷運及長江盾構工程，並獲行政院品質特優獎。</p>
+              </div>
+              <div class="border-t-2 border-brass pt-5 space-y-2">
+                <div class="font-mono text-sm font-bold text-brass">2010s</div>
+                <h3 class="font-serif text-lg font-bold text-white">自有機械基地與維修廠</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">建置桃園新屋機械廠、機修場與料場，強化機具自主維修與整備能力。</p>
+              </div>
+              <div class="border-t-2 border-sage pt-5 space-y-2">
+                <div class="font-mono text-sm font-bold text-sage">2020s–至今</div>
+                <h3 class="font-serif text-lg font-bold text-white">智慧工安與永續建設</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">推動 345kV 地下電纜洞道、AIoT 智慧工安監測與低碳永續施工。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectTbmZone(zoneKey) {
+      activeTbmZone = zoneKey;
+      renderCurrentView();
+    }
+
+    function buildProjectsView() {
+      const filtered = currentProjectFilter === 'all'
+        ? PROJECTS_DATA
+        : PROJECTS_DATA.filter((p) => p.category === currentProjectFilter);
+
+      /* 嚴格對應照片 2 工程實績 PROJECTS 五大類別 */
+      const tabs = [
+        { key: 'all', label: '全部實績' },
+        { key: 'power', label: '電力洞道工程（台電）' },
+        { key: 'mrt', label: '交通隧道工程（捷運）' },
+        { key: 'sewer', label: '污水管線工程（下水道）' },
+        { key: 'water', label: '自來水管線工程（水利）' },
+        { key: 'overseas', label: '海外盾構工程' },
+      ];
+
+      return `
+        <div class="view-fade-in">
+          <section class="architectural-grid border-b border-white/10 py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-3">ENGINEERING PROJECTS · 工程實績</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">五大領域潛盾與推進代表性工程實績</h1>
+              <div class="flex flex-wrap gap-2.5 mt-8">
+                ${tabs.map((t) => `
+                  <button onclick="filterProjects('${t.key}')" class="px-4 py-2 rounded text-sm font-medium transition-colors border ${currentProjectFilter === t.key ? 'bg-brass text-[#0D131A] border-brass font-semibold' : 'bg-[#141D27] text-slate-200 border-white/15 hover:border-brass'}">
+                    ${t.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              ${filtered.map((prj) => `
+                <article onclick="openProjectModal('${prj.id}')" class="craft-card cursor-pointer bg-[#141D27] border border-white/10 rounded-lg overflow-hidden flex flex-col">
+                  <div class="p-4 pb-0">
+                    ${renderTunnelArtwork(prj.artwork, 'h-64')}
+                  </div>
+                  <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded bg-navy text-white font-medium border border-white/10">${prj.categoryLabel}</span>
+                          <span class="px-2.5 py-0.5 rounded ${prj.status === '完工實績' ? 'bg-sage/20 text-sage' : 'bg-brass/20 text-brass'} font-medium">${prj.status}</span>
+                        </div>
+                        <span class="font-mono text-slate-400">${prj.id}</span>
+                      </div>
+
+                      <h2 class="font-serif text-xl font-bold text-white leading-snug">${prj.title}</h2>
+                      <p class="text-sm text-slate-300 leading-[1.8]">${prj.summary}</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-xs">
+                      <div>
+                        <div class="text-slate-400">隧道內徑 / 機具</div>
+                        <div class="font-mono font-medium text-white mt-0.5">${prj.diameter}</div>
+                      </div>
+                      <div>
+                        <div class="text-slate-400">推進總長</div>
+                        <div class="font-mono font-medium text-white mt-0.5">${prj.length}</div>
+                      </div>
+                      <div>
+                        <div class="text-slate-400">最大覆土深</div>
+                        <div class="font-mono font-medium text-white mt-0.5">${prj.depth}</div>
+                      </div>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between text-xs font-medium text-brass">
+                      <span>業主單位：${prj.client}</span>
+                      <span>檢視完整施工工法 →</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function filterProjects(key) {
+      currentProjectFilter = key;
+      renderCurrentView();
+    }
+
+    function openProjectModal(projectId) {
+      const prj = PROJECTS_DATA.find((p) => p.id === projectId);
+      if (!prj) return;
+
+      document.getElementById('modal-project-code').textContent = prj.categoryLabel;
+      document.getElementById('modal-project-body').innerHTML = `
+        ${prj.image ? `
+          <div class="relative w-full h-64 sm:h-72 bg-[#0B1118] rounded-md overflow-hidden border border-white/10">
+            <img
+              src="${prj.image}"
+              alt="${prj.title}"
+              onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="hidden w-full h-full">
+              ${renderTunnelArtwork(prj.artwork, 'h-64 sm:h-72')}
+            </div>
+          </div>
+        ` : renderTunnelArtwork(prj.artwork, 'h-64 sm:h-72')}
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-sage/20 text-sage font-medium">${prj.status}</span>
+            <span class="font-mono text-slate-400">${prj.year}</span>
+            <span class="text-slate-400 ml-1">地點: ${prj.location}</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-white leading-snug">${prj.title}</h3>
+          <p class="text-xs text-slate-400">業主單位: ${prj.client}</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#0D131A] border border-white/10 px-5 py-4 rounded-lg text-xs">
+          ${prj.specs.map((spec) => `
+            <div>
+              <div class="text-slate-400">${spec.label}</div>
+              <div class="font-bold text-brass mt-1 leading-snug">${spec.value}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <h4 class="font-serif text-base font-bold text-white">工程概述</h4>
+          <p class="text-sm text-slate-300 leading-[1.9] text-justify">${prj.overview || prj.summary}</p>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function buildNewsView() {
+      const filtered = currentNewsFilter === 'all'
+        ? NEWS_DATA
+        : NEWS_DATA.filter((n) => n.category === currentNewsFilter);
+
+      const categories = ['all', '工程動態', '媒體報導', '科技與永續'];
+
+      return `
+        <div class="view-fade-in">
+          <section class="architectural-grid border-b border-white/10 py-14 lg:py-20">
+            <div class="max-w-5xl mx-auto px-6 lg:px-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-3">NEWS &amp; EXCHANGE · 新聞中心與交流</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">最新消息、媒體報導與產業觀點</h1>
+              <div class="flex flex-wrap gap-2.5 mt-7">
+                ${categories.map((cat) => `
+                  <button onclick="filterNews('${cat}')" class="px-4 py-2 rounded text-sm font-medium transition-colors border ${currentNewsFilter === cat ? 'bg-brass text-[#0D131A] border-brass font-semibold' : 'bg-[#141D27] text-slate-200 border-white/15 hover:border-brass'}">
+                    ${cat === 'all' ? '全部消息' : cat}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-5xl mx-auto px-6 lg:px-10 py-14">
+            <div class="divide-y divide-white/10 border-y border-white/10">
+              ${filtered.map((item) => `
+                <article onclick="openNewsModal('${item.id}')" class="py-7 cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-white/5 px-3 rounded transition-colors">
+                  <div class="space-y-2 max-w-3xl">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-xs text-slate-400">${item.date}</span>
+                      <span class="px-2.5 py-0.5 rounded text-xs font-medium ${item.tagColor}">${item.category}</span>
+                    </div>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-white group-hover:text-brass transition-colors leading-snug">
+                      ${item.title}
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">${item.summary}</p>
+                  </div>
+                  <div class="text-xs font-mono text-brass shrink-0">
+                    閱讀全文 →
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function filterNews(cat) {
+      currentNewsFilter = cat;
+      renderCurrentView();
+    }
+
+    function openNewsModal(newsId) {
+      const item = NEWS_DATA.find((n) => n.id === newsId);
+      if (!item) return;
+
+      document.getElementById('modal-news-date').textContent = `${item.date} · ${item.category}`;
+      document.getElementById('modal-news-body').innerHTML = `
+        <h3 class="font-serif text-2xl font-bold text-white leading-snug">${item.title}</h3>
+        <div class="h-px bg-brass/40 w-16"></div>
+        <div class="space-y-4 text-sm sm:text-base text-slate-300 leading-[1.9]">
+          ${item.content.map((p) => `<p>${p}</p>`).join('')}
+        </div>
+      `;
+
+      const modal = document.getElementById('news-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* 5. 我們的榮耀 & 企業實踐（對應照片 2 第三欄全數八項內容） */
+    function buildEsgView() {
+      const practices = [
+        { code: '01 · CSR', title: 'CSR 企業永續經營', desc: '秉持誠信履約與社會責任，打造穩健、透明且具備長期競爭力的甲級營造團隊。' },
+        { code: '02 · ESG & SDGs', title: 'ESG 永續、SDGs', desc: '呼應聯合國永續發展目標（SDGs），建構韌性都市基礎設施與潔淨水資源網。' },
+        { code: '03 · ENVIRONMENT', title: '環境永續', desc: '採非開挖潛盾與推進工法降低路面開挖碳排，並落實泥水分離循環再利用與揚塵防制。' },
+        { code: '04 · QUALITY', title: '品質管理', desc: '嚴格執行三級品管制度與環片真圓度精密量測，締造全國品質特優獎標竿實績。' },
+        { code: '05 · SAFETY', title: '職業安全衛生', desc: '導入 AIoT 洞內人員定位與有害氣體即時預警系統，獲台北市政府勞安績優特優表揚。' },
+        { code: '06 · COMMUNITY', title: '敦親睦鄰', desc: '維持低噪音、低震動施工標準，主動與沿線里辦公處及住戶溝通，建立友善工地關係。' },
+        { code: '07 · TRAINING', title: '教育訓練', desc: '定期舉辦潛盾操作、液壓維修、職安衛實務與師徒制技術傳承課程，培育新世代工程師。' }
+      ];
+
+      return `
+        <div class="view-fade-in">
+          <section class="bg-sage/10 border-b border-sage/25 py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-sage text-[#0D131A] text-xs font-mono font-semibold tracking-widest mb-4">
+                OUR HONORS &amp; CORPORATE PRACTICE
+              </div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                我們的榮耀與企業實踐
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 max-w-3xl mt-4 leading-relaxed">
+                以工安第一、品質管理、環境永續與社會共融為核心，將國家級品質與勞安肯定轉化為日常施工標準。
+              </p>
+            </div>
+          </section>
+
+          <section id="honors-section" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 space-y-14 scroll-mt-24">
+            <!-- 我們的榮耀總覽 -->
+            <div class="bg-[#141D27] border border-brass/35 rounded-lg p-7 sm:p-10 space-y-6">
+              <div class="text-xs font-mono tracking-[0.2em] text-brass">HONORS OVERVIEW · 我們的榮耀總覽</div>
+              <h2 class="font-serif text-2xl font-bold text-white">國家級品質、工安與國際非開挖協會肯定</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[#0D131A] border border-white/10 rounded p-5 space-y-2">
+                  <div class="text-xs font-mono text-brass">行政院公共工程委員會</div>
+                  <div class="font-serif text-lg font-bold text-white">全國品質特優獎</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">大彎金泰段污水下水道乙幹管工程經台北市政府評鑑優等後獲頒全國品質特優獎。</p>
+                </div>
+                <div class="bg-[#0D131A] border border-white/10 rounded p-5 space-y-2">
+                  <div class="text-xs font-mono text-brass">台北市政府勞工安全衛生評鑑</div>
+                  <div class="font-serif text-lg font-bold text-white">勞安自主管理績優特優表揚</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">落實高風險地下作業自主安全衛生管理制度，獲頒特優表揚。</p>
+                </div>
+                <div class="bg-[#0D131A] border border-white/10 rounded p-5 space-y-2">
+                  <div class="text-xs font-mono text-brass">世界非開挖協會（ISTT）</div>
+                  <div class="font-serif text-lg font-bold text-white">第 15 屆年會指定國際觀摩工地</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">吸引全球 15 個國家地區專家學者蒞臨實地觀摩非開挖推進工法。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 企業實踐七大面向 -->
+            <div>
+              <div class="text-xs font-mono tracking-[0.2em] text-brass mb-2">CORPORATE PRACTICE · 企業實踐</div>
+              <h2 class="font-serif text-2xl font-bold text-white mb-8">七大永續與管理實踐面向</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${practices.map((item) => `
+                  <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2.5">
+                    <div class="text-xs font-mono text-sage">${item.code}</div>
+                    <h3 class="font-serif text-lg font-bold text-white">${item.title}</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function buildCareersView() {
+      const jobs = [
+        {
+          title: '潛盾現場工程師 / 主任工程師',
+          dept: '工程處 · 全台在建潛盾工地',
+          type: '全職',
+          desc: '負責潛盾推進施工管理、環片組裝品質查核、地盤監測判讀及分包協調。'
+        },
+        {
+          title: '潛盾機維修與液壓電控技師',
+          dept: '機電整備部 · 桃園新屋機械廠／機修場',
+          type: '全職',
+          desc: '負責潛盾機與推進設備檢修、液壓系統保養及切刃盤整備。'
+        }
+      ];
+
+      return `
+        <div class="view-fade-in">
+          <section class="architectural-grid border-b border-white/10 py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-3">CAREERS · 人才招募</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">加入豐順團隊，一起參與城市建設的每一個關鍵時刻</h1>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-6 lg:px-10 py-16 space-y-12">
+            <!-- 工作環境・員工福利・校園徵才 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">WORK ENVIRONMENT</div>
+                <h2 class="font-serif text-lg font-bold text-white">工作環境</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">結合數位化 PMIS 管理系統、智慧安全工地與桃園新屋機械廠基地，提供安全且專業的工程舞台。</p>
+              </div>
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">BENEFITS</div>
+                <h2 class="font-serif text-lg font-bold text-white">員工福利</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">完善團體保險、工程專案獎金、專業證照補助、定期健康檢查與在職技術培訓。</p>
+              </div>
+              <div class="bg-[#141D27] border border-white/10 rounded-lg p-6 space-y-2">
+                <div class="text-xs font-mono text-brass">CAMPUS RECRUITMENT</div>
+                <h2 class="font-serif text-lg font-bold text-white">校園徵才</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">歡迎土木、營建、大地、機械與電機相關科系應屆畢業生加入，由資深主任工程師一對一帶領。</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${jobs.map((job) => `
+                <div class="craft-card bg-[#141D27] border border-white/10 rounded-lg p-7 flex flex-col justify-between space-y-5">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-brass font-medium">${job.dept}</span>
+                      <span class="px-2.5 py-0.5 rounded bg-sage/20 text-sage font-medium">${job.type}</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">${job.title}</h3>
+                    <p class="text-sm text-slate-300 leading-[1.8]">${job.desc}</p>
+                  </div>
+                  <div class="pt-4 border-t border-white/10 flex justify-end">
+                    <button onclick="applyJob('${job.title}')" class="px-4 py-2 rounded bg-brass text-[#0D131A] text-xs font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
+                      應徵此職務 →
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function applyJob(jobTitle) {
+      navigateTo('contact');
+      setTimeout(() => {
+        const subjectSelect = document.getElementById('contact-subject');
+        const messageBox = document.getElementById('contact-message');
+        if (subjectSelect) subjectSelect.value = '人才招募與履歷投遞';
+        if (messageBox) {
+          messageBox.value = `您好，我想應徵貴公司「${jobTitle}」職務，以下簡述我的學經歷與聯繫方式：`;
+          messageBox.focus();
+        }
+        showToast(`已為您帶入「${jobTitle}」應徵表單，請填寫聯繫資訊後送出。`);
+      }, 150);
+    }
+
+    function buildContactView() {
+      return `
+        <div class="view-fade-in">
+          <section class="architectural-grid border-b border-white/10 py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-10">
+              <div class="text-xs font-mono tracking-[0.22em] text-brass uppercase mb-3">ENGINEERING EXCHANGE &amp; CONTACT · 工程交流與聯絡</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">聯絡豐順營造與工程技術交流</h1>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <div class="lg:col-span-5 space-y-6">
+                <div class="bg-[#141D27] border border-white/10 rounded-lg p-7 space-y-4">
+                  <h2 class="font-serif text-xl font-bold text-white">豐順營造股份有限公司</h2>
+                  <div class="space-y-2.5 text-sm text-slate-300">
+                    <p><strong class="text-brass">總公司營運處：</strong>台北市中山區中山北路三段49號2樓之1</p>
+                    <p><strong class="text-brass">營業時間：</strong>週一至週五 08:00 – 17:00</p>
+                    <p><strong class="text-brass">機具基地：</strong>桃園市新屋區自有機械廠、機修場與料場</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-[#141D27] border border-white/10 rounded-lg p-7 sm:p-10">
+                <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label class="block text-xs font-medium text-slate-300 mb-1.5" for="contact-name">聯絡人姓名 *</label>
+                      <input id="contact-name" type="text" required placeholder="請輸入您的姓名" class="w-full px-4 py-3 rounded bg-[#0D131A] border border-white/15 text-white text-sm focus:outline-none focus:border-brass" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-medium text-slate-300 mb-1.5" for="contact-phone">聯絡電話 *</label>
+                      <input id="contact-phone" type="tel" required placeholder="請輸入市話或手機號碼" class="w-full px-4 py-3 rounded bg-[#0D131A] border border-white/15 text-white text-sm focus:outline-none focus:border-brass" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5" for="contact-subject">諮詢類別</label>
+                    <select id="contact-subject" class="w-full px-4 py-3 rounded bg-[#0D131A] border border-white/15 text-white text-sm focus:outline-none focus:border-brass">
+                      <option value="工程標案與潛盾技術諮詢">工程標案與潛盾技術諮詢</option>
+                      <option value="工程師經驗分享與技術交流">工程師經驗分享與技術交流</option>
+                      <option value="合作夥伴與分包協力洽談">合作夥伴與分包協力洽談</option>
+                      <option value="人才招募與履歷投遞">人才招募與履歷投遞</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5" for="contact-message">需求說明 *</label>
+                    <textarea id="contact-message" rows="5" required placeholder="請簡述您的工程需求或合作方向..." class="w-full px-4 py-3 rounded bg-[#0D131A] border border-white/15 text-white text-sm focus:outline-none focus:border-brass"></textarea>
+                  </div>
+                  <button type="submit" class="px-7 py-3.5 rounded bg-brass text-[#0D131A] text-sm font-semibold tracking-wider hover:bg-[#d8b36a] transition-colors">
+                    確認送出訊息 →
+                  </button>
+                </form>
+                <div id="contact-success-banner" class="hidden mt-6 p-5 rounded-lg bg-sage/20 border border-sage text-sm text-white">
+                  <strong>✓ 感謝您的來信！</strong> 我們已收到您的洽詢資訊，將於工作日儘速與您聯繫。
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const banner = document.getElementById('contact-success-banner');
+      if (banner) banner.classList.remove('hidden');
+      event.target.reset();
+      showToast('您的諮詢訊息已成功送出，我們將儘快與您聯繫。');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
