@@ -264,6 +264,12 @@
     .expertise-card {
       box-shadow: 0 3px 14px -6px rgba(27, 54, 84, 0.07);
     }
+
+    .modal-backdrop-fix,
+    .modal-panel-fix {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
@@ -540,8 +546,8 @@
   </footer>
 
   <!-- 工程案例詳情 Modal -->
-  <div id="project-modal" onclick="if(event.target === this) closeModal('project-modal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
-    <div class="bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-3xl w-full max-h-[92svh] sm:max-h-[90vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
+  <div id="project-modal" onclick="if(event.target === this) closeModal('project-modal')" class="modal-backdrop-fix fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
+    <div class="modal-panel-fix bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-3xl w-full max-h-[88svh] sm:max-h-[90vh] overflow-y-auto shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div class="sticky top-0 z-10 bg-[#F3F6FA]/95 backdrop-blur px-5 sm:px-8 pt-4 pb-3 flex items-center justify-between border-b border-slate-200">
         <div class="text-xs font-medium tracking-widest text-brass" id="modal-project-code">潛盾洞道</div>
         <button onclick="closeModal('project-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-[#DFE6EF] text-slate-700 transition-colors" aria-label="關閉視窗">
@@ -553,8 +559,8 @@
   </div>
 
   <!-- 最新消息閱讀 Modal -->
-  <div id="news-modal" onclick="if(event.target === this) closeModal('news-modal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
-    <div class="bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-2xl w-full max-h-[90svh] sm:max-h-[88vh] overflow-y-auto shadow-2xl pb-[env(safe-area-inset-bottom)]">
+  <div id="news-modal" onclick="if(event.target === this) closeModal('news-modal')" class="modal-backdrop-fix fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-6">
+    <div class="modal-panel-fix bg-[#F3F6FA] border-t sm:border border-slate-200 rounded-t-2xl sm:rounded-lg max-w-2xl w-full max-h-[88svh] sm:max-h-[88vh] overflow-y-auto shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div class="sticky top-0 bg-[#F3F6FA]/95 backdrop-blur border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center justify-between">
         <div class="text-xs font-mono tracking-widest text-brass" id="modal-news-date">2026.10</div>
         <button onclick="closeModal('news-modal')" class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-[#DFE6EF] text-slate-700" aria-label="關閉視窗">
@@ -1971,6 +1977,7 @@
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
     function buildNewsView() {
@@ -2042,6 +2049,7 @@
       const modal = document.getElementById('news-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(modalId) {
@@ -2049,6 +2057,12 @@
       if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      const megaOpen = document.getElementById('megaOverlay')?.classList.contains('open');
+      const prjOpen = !document.getElementById('project-modal')?.classList.contains('hidden');
+      const newsOpen = !document.getElementById('news-modal')?.classList.contains('hidden');
+      if (!megaOpen && !prjOpen && !newsOpen) {
+        document.body.style.overflow = '';
+      }
     }
 
     function buildEsgView() {
