@@ -245,6 +245,18 @@
     .metrics-bar.in-view .metric-progress span {
       width: 100%;
     }
+
+    .hero-tunnel-video {
+      filter: contrast(1.16) saturate(1.12) brightness(0.92);
+    }
+
+    .craft-card {
+      box-shadow: 0 4px 18px -6px rgba(27, 54, 84, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .expertise-card {
+      box-shadow: 0 3px 14px -6px rgba(27, 54, 84, 0.07);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
@@ -1218,7 +1230,7 @@
                 loop
                 playsinline
                 poster="783453_0_2.jpg"
-                class="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+                class="hero-tunnel-video absolute inset-0 w-full h-full object-cover object-center opacity-95"
               >
                 <source src="影片-隧道完成樣貌.mp4" type="video/mp4" />
                 <source src="assets/影片-隧道完成樣貌.mp4" type="video/mp4" />
@@ -1227,12 +1239,16 @@
               </video>
               <div
                 class="absolute inset-0"
-                style="background: linear-gradient(180deg, rgba(233, 238, 244, 0.86) 0%, rgba(233, 238, 244, 0.78) 55%, rgba(233, 238, 244, 0.92) 100%);"
+                style="background: linear-gradient(180deg, rgba(233, 238, 244, 0.56) 0%, rgba(233, 238, 244, 0.38) 52%, rgba(223, 230, 239, 0.82) 100%);"
               ></div>
               <div
                 class="hidden lg:block absolute inset-0"
-                style="background: linear-gradient(90deg, rgba(233, 238, 244, 0.92) 0%, rgba(233, 238, 244, 0.68) 52%, rgba(233, 238, 244, 0.35) 100%);"
+                style="background: linear-gradient(90deg, rgba(233, 238, 244, 0.86) 0%, rgba(233, 238, 244, 0.52) 48%, rgba(27, 54, 84, 0.14) 100%);"
               ></div>
+              <div class="hidden md:block absolute right-8 lg:right-16 top-8 z-10 text-right font-mono text-[11px] tracking-[0.2em] text-navy/75 bg-[#F3F6FA]/80 backdrop-blur-sm px-3.5 py-2 rounded border border-slate-300/80 shadow-sm">
+                <div>EPB / SLURRY SHIELD · Ø5,700mm</div>
+                <div class="text-brass font-medium mt-0.5">LINING RING SEQUENCE · 01→1200</div>
+              </div>
             </div>
 
             <div class="relative z-10 w-full px-5 sm:px-10 lg:px-16 xl:px-24 py-14 sm:py-20 lg:py-28">
@@ -1257,13 +1273,13 @@
                 <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-3">
                   <button
                     onclick="document.getElementById('uvp-metrics-section').scrollIntoView({behavior:'smooth'})"
-                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-[#F3F6FA]/85 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
+                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-navy border border-navy hover:bg-brass hover:border-brass text-white text-xs sm:text-sm font-medium tracking-[0.18em] shadow-md transition-colors text-center"
                   >
                     核心價值 UVP →
                   </button>
                   <button
                     onclick="navigateTo('projects')"
-                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/30 bg-[#F3F6FA]/85 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] transition-colors text-center"
+                    class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 border border-navy/40 bg-[#F3F6FA]/95 hover:border-brass hover:bg-brass hover:text-white text-navy text-xs sm:text-sm font-medium tracking-[0.18em] shadow-sm transition-colors text-center"
                   >
                     探索工程實績 →
                   </button>
