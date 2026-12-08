@@ -250,6 +250,13 @@
       filter: contrast(1.16) saturate(1.12) brightness(0.92);
     }
 
+    .home-drafting-lines {
+      background-image:
+        linear-gradient(to right, rgba(27, 54, 84, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 54, 84, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
     .craft-card {
       box-shadow: 0 4px 18px -6px rgba(27, 54, 84, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
     }
@@ -1216,6 +1223,7 @@
       return `
         <div class="view-fade-in">
           <section class="relative overflow-hidden border-b border-slate-200 bg-[#1B3654] hero-viewport flex items-center">
+            <div class="home-drafting-lines absolute inset-0 z-[1] pointer-events-none select-none opacity-65"></div>
             <div class="absolute inset-0 z-0 pointer-events-none select-none">
               <img
                 src="Gemini_Generated_Image_qb8lrqb8lrqb8lrq.jpg"
@@ -1386,7 +1394,8 @@
             </div>
           </section>
 
-          <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+          <section class="relative overflow-hidden max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+            <div class="home-drafting-lines absolute inset-0 pointer-events-none select-none opacity-55"></div>
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-10">
               <div class="flex flex-wrap items-baseline gap-3 sm:gap-4">
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">專業工程領域</h2>
@@ -1548,7 +1557,8 @@
             </div>
           </section>
 
-          <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+          <section class="relative overflow-hidden max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+            <div class="home-drafting-lines absolute inset-0 pointer-events-none select-none opacity-55"></div>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <div onclick="navigateTo('about', 'chairman-section')" class="group cursor-pointer lg:col-span-5 bg-gradient-to-br from-[#1B3654] to-[#111C29] border border-slate-200 text-white rounded-lg p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
                 <div class="space-y-5 sm:space-y-6 relative z-10 pt-1">
