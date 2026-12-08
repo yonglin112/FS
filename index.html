@@ -245,6 +245,13 @@
     .metrics-bar.in-view .metric-progress span {
       width: 100%;
     }
+
+    .home-drafting-lines {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brass selection:text-paper">
@@ -1399,8 +1406,9 @@
             </div>
           </section>
 
-          <section class="bg-[#111922] border-y border-white/10 py-14 sm:py-20">
-            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+          <section class="relative overflow-hidden bg-[#111922] border-y border-white/10 py-14 sm:py-20">
+            <div class="home-drafting-lines absolute inset-0 z-0 pointer-events-none select-none opacity-85"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
                 <div class="flex flex-wrap items-baseline gap-3 sm:gap-4">
                   <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">精選工程實績</h2>
@@ -1532,7 +1540,9 @@
             </div>
           </section>
 
-          <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+          <section class="relative overflow-hidden w-full py-14 sm:py-20">
+            <div class="home-drafting-lines absolute inset-0 z-0 pointer-events-none select-none opacity-85"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <div onclick="navigateTo('about', 'chairman-section')" class="group cursor-pointer lg:col-span-5 bg-gradient-to-br from-[#1B3654] to-[#111C29] border border-white/15 text-white rounded-lg p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
                 <div class="space-y-5 sm:space-y-6 relative z-10 pt-1">
@@ -1590,6 +1600,7 @@
                   </button>
                 </div>
               </div>
+            </div>
             </div>
           </section>
         </div>
